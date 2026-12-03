@@ -407,63 +407,58 @@ $("vipModalBackdrop").classList.remove("open");
 document.body.style.overflow="";
 }
 async function purchasePlan(price){
-const index=plans.indexOf(price);
-if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
-if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
-
-const planName="VIP "+(index+1);
-closeVipDetails();
-
-try{
-  // Always read the latest server-side wallet balance before charging.
-  const userRef=doc(db,"users",auth.currentUser.uid);
-  const purchaseRef=doc(collection(db,"purchases"));
-
-  await runTransaction(db,async tx=>{
-    const userSnap=await tx.get(userRef);
-    if(!userSnap.exists())throw Error("আপনার অ্যাকাউন্ট পাওয়া যায়নি।");
-
-    const currentBalance=Number(userSnap.data().balance||0);
-    if(!Number.isFinite(currentBalance)||currentBalance<price){
-      const shortfall=Math.max(0,price-currentBalance);
-      const err=new Error("INSUFFICIENT_BALANCE");
-      err.shortfall=shortfall;
-      throw err;
-    }
-
-    tx.update(userRef,{
-      balance:currentBalance-price,
-      activePlan:planName,
-      planPrice:price,
-      planPurchasedAt:serverTimestamp()
-    });
-
-    tx.set(purchaseRef,{
-      uid:auth.currentUser.uid,
-      email:auth.currentUser.email||"",
-      planName,
-      amount:price,
-      status:"completed",
-      createdAt:serverTimestamp()
-    });
-  });
-
-  await refreshProfile();
-  alert(planName+" সফলভাবে কেনা হয়েছে। Wallet থেকে "+money(price)+" কাটা হয়েছে।");
-  showPage("plans");
-}catch(e){
-  if(e.message==="INSUFFICIENT_BALANCE"){
-    const shortfall=Number(e.shortfall||0);
-    selectedPlan=planName;
-    $("depositAmount").value=String(shortfall);
-    showPage("deposit");
-    message("depositMsg","এই VIP Plan কিনতে আরও "+money(shortfall)+" জমা দিতে হবে। Deposit অনুমোদনের পর আবার BUY NOW চাপুন।");
+  const index=plans.indexOf(price);
+  if(index<0){
+    alert("সঠিক VIP Plan নির্বাচন করুন।");
     return;
   }
-  console.error("VIP purchase failed:",e);
-  alert("VIP কেনা যায়নি: "+(e.message||"অনুগ্রহ করে আবার চেষ্টা করুন।"));
-}
-}
+
+  if(!auth.currentUser){
+    alert("আগে Login করুন।");
+    return;
+  }
+
+  const planName="VIP "+(index+1);
+  closeVipDetails();
+
+  try{
+    const token=await auth.currentUser.getIdToken();
+
+    const response=await fetch(
+      "https://mr9pro-vip-api.mominislam1630.workers.dev/purchase",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":"Bearer "+token
+        },
+        body:JSON.stringify({price:price})
+      }
+    );
+
+    const result=await response.json();
+
+    if(!response.ok){
+      if(result.error==="INSUFFICIENT_BALANCE"){
+        const shortfall=Number(result.shortfall||0);
+        selectedPlan=planName;
+        $("depositAmount").value=String(shortfall);
+        showPage("deposit");
+        message("depositMsg","এই VIP Plan কিনতে আরও "+money(shortfall)+" জমা দিতে হবে।");
+        return;
+      }
+      throw new Error(result.error||"VIP কেনা যায়নি।");
+    }
+
+    await refreshProfile();
+    alert(result.message);
+    showPage("plans");
+
+  }catch(e){
+    console.error("VIP purchase failed:",e);
+    alert("সমস্যা: "+e.message);
+  }
+  }
 $("vipModalClose").onclick=closeVipDetails;
 $("vipModalBackdrop").addEventListener("click",e=>{if(e.target.id==="vipModalBackdrop")closeVipDetails();});
 $("vipModalBuy").onclick=()=>purchasePlan(Number($("vipModalBuy").dataset.price||0));
