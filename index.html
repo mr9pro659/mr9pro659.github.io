@@ -58,7 +58,7 @@ button.danger{border:0;background:#a82a32;color:white;padding:11px 14px;border-r
 footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
 
-/* VIP plans inspired by the supplied reference */
+/* VIP plans */
 #plans h2{text-align:center;font-size:25px;margin:10px 0 8px}
 .vip-note{font-size:12px;color:#758194;text-align:center;line-height:1.5;margin:0 4px 16px}
 .vip-card{overflow:hidden;background:#fff;border-radius:25px;margin:18px 0 22px;box-shadow:0 10px 28px #17203312}
@@ -76,6 +76,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 .vip-actions button{min-height:58px;border-radius:17px;font-size:16px;font-weight:900}
 .vip-detail-btn{border:1px solid #e0e3e8;background:#f5f6f8;color:#202b3b}
 .vip-buy-btn{border:0;background:#e73538;color:#fff;box-shadow:0 8px 18px #df343833}
+.vip-active-btn{grid-column:1/-1;width:100%;border:0;background:#10a66f;color:white;min-height:60px;border-radius:17px;font-size:18px;font-weight:900;cursor:default}
 .vip-modal-backdrop{position:fixed;inset:0;background:#10182799;backdrop-filter:blur(5px);z-index:20;display:none;align-items:flex-end}
 .vip-modal-backdrop.open{display:flex}
 .vip-modal{width:100%;max-width:720px;margin:auto auto 0;background:#fff;border-radius:30px 30px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -10px 40px #0002}
@@ -88,11 +89,10 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 .vip-detail-label{display:block;color:#758194;font-size:13px;font-weight:800;margin-bottom:5px}
 .vip-detail-value{font-size:20px;font-weight:900}
 .vip-estimate{margin:18px 0;background:#e8f8f2;border:1px dashed #19a77b;border-radius:18px;padding:17px;color:#087d5c;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
-.vip-estimate strong{font-size:24px}
+.vip-estimate strong{font-size:19px}
 .vip-modal .vip-buy-btn{width:100%;min-height:60px;border-radius:17px;font-size:18px}
 .vip-disclaimer{font-size:12px;line-height:1.5;color:#758194;margin:13px 2px 0}
 @media(max-width:360px){.vip-banner h3{font-size:22px}.vip-emblem{font-size:48px}.vip-card-title h3{font-size:20px}.vip-actions{grid-template-columns:1fr 1fr}.vip-actions button{font-size:14px}}
-
 </style>
 </head>
 <body>
@@ -155,7 +155,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 
 <section id="plans" class="page">
 <h2>VIP Membership Plans</h2>
-<p class="muted">প্যাকেজের মূল্য সদস্যপদ/সুবিধার ফি। প্যাকেজ কিনলে নির্দিষ্ট লাভ বা টাকা ফেরতের নিশ্চয়তা নেই।</p>
+<p class="muted">প্যাকেজের মূল্য সদস্যপদ/সুবিধার ফি। কাজের পুরস্কার বাস্তব কাজ সম্পন্ন ও যাচাইয়ের ভিত্তিতে প্রযোজ্য।</p>
 <div id="plansList"></div>
 </section>
 
@@ -179,7 +179,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 
 <section id="work" class="page">
 <h2>Available Work & Claim</h2>
-<p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে। প্রতিদিন ৳১০০ বা অন্য কোনো নির্দিষ্ট আয়ের নিশ্চয়তা নেই।</p>
+<p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে।</p>
 <div id="taskList"></div>
 </section>
 
@@ -250,7 +250,6 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 </nav>
 </div>
 
-
 <div id="vipModalBackdrop" class="vip-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
   <div class="vip-modal">
     <div class="vip-modal-head">
@@ -259,19 +258,20 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
     </div>
     <div class="vip-detail-grid">
       <div class="vip-detail-box"><span class="vip-detail-icon">▣</span><span class="vip-detail-label">VALIDITY</span><strong class="vip-detail-value" id="vipValidity">৩০ দিন</strong></div>
-      <div class="vip-detail-box"><span class="vip-detail-icon">☷</span><span class="vip-detail-label">DAILY TASKS</span><strong class="vip-detail-value" id="vipTasks">প্রকাশিত কাজ</strong></div>
-      <div class="vip-detail-box"><span class="vip-detail-icon">◉</span><span class="vip-detail-label">PER TASK RATE</span><strong class="vip-detail-value" id="vipRate">Admin নির্ধারিত</strong></div>
+      <div class="vip-detail-box"><span class="vip-detail-icon">☷</span><span class="vip-detail-label">DAILY TASKS</span><strong class="vip-detail-value" id="vipTasks">-</strong></div>
+      <div class="vip-detail-box"><span class="vip-detail-icon">◉</span><span class="vip-detail-label">PER TASK REWARD</span><strong class="vip-detail-value" id="vipRate">-</strong></div>
       <div class="vip-detail-box"><span class="vip-detail-icon">🎁</span><span class="vip-detail-label">INSTANT CASHBACK</span><strong class="vip-detail-value">৳ ০</strong></div>
     </div>
-    <div class="vip-estimate"><span>সম্ভাব্য আয়</span><strong id="vipEstimate">নির্ধারিত নয়</strong></div>
+    <div class="vip-estimate"><span>পুরস্কার</span><strong id="vipEstimate">কাজ যাচাই সাপেক্ষে</strong></div>
     <button type="button" class="vip-buy-btn" id="vipModalBuy">🛒 PURCHASE PLAN NOW</button>
-    <p class="vip-disclaimer">কাজের সংখ্যা, পুরস্কার ও মোট আয় Admin প্রকাশিত কাজ এবং যাচাইয়ের উপর নির্ভরশীল। কোনো নির্দিষ্ট আয় বা লাভের নিশ্চয়তা নেই।</p>
+    <p class="vip-disclaimer">কাজের পুরস্কার বাস্তব কাজ সম্পন্ন ও যাচাইয়ের ভিত্তিতে প্রযোজ্য। প্যাকেজ কেনার বিনিময়ে নির্দিষ্ট আয় বা লাভের নিশ্চয়তা নেই।</p>
   </div>
 </div>
 
 <footer>© 2026 MR9PRO | Digital Platform</footer>
 
 <script type="module">
+  
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
@@ -347,7 +347,7 @@ $("profilePlan").textContent=profile.activePlan||"None";
 $("adminOpen").classList.toggle("hidden",profile.role!=="admin");
 }
 
-  onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(auth,async user=>{
 if(user){
 $("auth").classList.add("hidden");
 $("app").classList.remove("hidden");
@@ -361,10 +361,13 @@ $("auth").classList.remove("hidden");
 async function refreshProfile(){if(auth.currentUser)await getProfile(auth.currentUser);}
 
 async function renderPlans(){
-const host=$("plansList");host.replaceChildren();
+const host=$("plansList");
+host.replaceChildren();
+
 plans.forEach((price,index)=>{
 const planName="VIP "+(index+1);
-const d=document.createElement("article");d.className="vip-card";
+const isActive=profile?.activePlan===planName;
+
 const theme=[
 "linear-gradient(115deg,#292b34,#77716f 60%,#ad8b7b)",
 "linear-gradient(115deg,#18232a,#65717a 58%,#aeb8bf)",
@@ -373,220 +376,344 @@ const theme=[
 "linear-gradient(115deg,#25232b,#76545c 60%,#c99b9f)",
 "linear-gradient(115deg,#162c2b,#3d8373 60%,#b0d0b9)"
 ][index%6];
+
+const d=document.createElement("article");
+d.className="vip-card";
+
 d.innerHTML=`
 <div class="vip-banner" style="background:${theme}">
-  <div><h3>MR9PRO ${esc(planName)}</h3><p>MEMBERSHIP PLAN</p><p>PRICE: ${money(price)}</p></div>
+  <div>
+    <h3>MR9PRO ${esc(planName)}</h3>
+    <p>MEMBERSHIP PLAN</p>
+    <p>PRICE: ${money(price)}</p>
+  </div>
   <div class="vip-emblem" aria-hidden="true">♛</div>
 </div>
 <div class="vip-card-body">
-  <div class="vip-card-title"><h3>MR9PRO ${esc(planName)}</h3><span class="vip-price">${money(price)}</span></div>
+  <div class="vip-card-title">
+    <h3>MR9PRO ${esc(planName)}</h3>
+    <span class="vip-price">${money(price)}</span>
+  </div>
   <div class="vip-actions">
-    <button type="button" class="vip-detail-btn" data-detail="${price}">☷ বিস্তারিত</button>
-    <button type="button" class="vip-buy-btn" data-buy="${price}">ϟ BUY NOW</button>
+    ${isActive
+      ? `<button type="button" class="vip-active-btn" disabled>✓ Current Plan Active</button>`
+      : `<button type="button" class="vip-detail-btn" data-detail="${price}">☷ বিস্তারিত</button>
+         <button type="button" class="vip-buy-btn" data-buy="${price}">ϟ BUY NOW</button>`
+    }
   </div>
 </div>`;
+
 host.appendChild(d);
 });
-host.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openVipDetails(Number(b.dataset.detail)));
-host.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>purchasePlan(Number(b.dataset.buy)));
+
+host.querySelectorAll("[data-detail]").forEach(b=>
+b.onclick=()=>openVipDetails(Number(b.dataset.detail))
+);
+
+host.querySelectorAll("[data-buy]").forEach(b=>
+b.onclick=()=>purchasePlan(Number(b.dataset.buy))
+);
 }
 
 function openVipDetails(price){
-const index=plans.indexOf(price),name="VIP "+(index+1);
+const details={
+500:{tasks:2,rate:25},
+1000:{tasks:4,rate:25},
+2000:{tasks:4,rate:50},
+3000:{tasks:4,rate:75},
+4000:{tasks:4,rate:100},
+5000:{tasks:4,rate:125}
+};
+
+const data=details[price];
+if(!data)return;
+
+const index=plans.indexOf(price);
+const name="VIP "+(index+1);
+
 $("vipModalTitle").textContent="MR9PRO "+name+" Details";
 $("vipValidity").textContent="৩০ দিন";
-$("vipTasks").textContent="প্রকাশিত কাজ";
-$("vipRate").textContent="Admin নির্ধারিত";
-$("vipEstimate").textContent="নির্ধারিত নয়";
+$("vipTasks").textContent=data.tasks+"টি / দিন";
+$("vipRate").textContent=money(data.rate);
+$("vipEstimate").textContent="কাজ যাচাই সাপেক্ষে";
 $("vipModalBuy").dataset.price=String(price);
 $("vipModalBackdrop").classList.add("open");
 document.body.style.overflow="hidden";
 }
+
 function closeVipDetails(){
 $("vipModalBackdrop").classList.remove("open");
 document.body.style.overflow="";
 }
+
 async function purchasePlan(price){
-  const index=plans.indexOf(price);
-  if(index<0){
-    alert("সঠিক VIP Plan নির্বাচন করুন।");
-    return;
-  }
+const index=plans.indexOf(price);
+if(index<0){
+alert("সঠিক VIP Plan নির্বাচন করুন।");
+return;
+}
+if(!auth.currentUser){
+alert("আগে Login করুন।");
+return;
+}
 
-  if(!auth.currentUser){
-    alert("আগে Login করুন।");
-    return;
-  }
+const planName="VIP "+(index+1);
+closeVipDetails();
 
-  const planName="VIP "+(index+1);
-  closeVipDetails();
+try{
+const token=await auth.currentUser.getIdToken();
 
-  try{
-    const token=await auth.currentUser.getIdToken();
+const response=await fetch(
+"https://mr9pro-vip-api.mominislam1630.workers.dev/purchase",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({price:price})
+}
+);
 
-    const response=await fetch(
-      "https://mr9pro-vip-api.mominislam1630.workers.dev/purchase",
-      {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "Authorization":"Bearer "+token
-        },
-        body:JSON.stringify({price:price})
-      }
-    );
+const result=await response.json();
 
-    const result=await response.json();
+if(!response.ok){
+if(result.error==="INSUFFICIENT_BALANCE"){
+const shortfall=Number(result.shortfall||0);
+selectedPlan=planName;
+$("depositAmount").value=String(shortfall);
+showPage("deposit");
+message("depositMsg","এই VIP Plan কিনতে আরও "+money(shortfall)+" জমা দিতে হবে।");
+return;
+}
+throw new Error(result.error||"VIP কেনা যায়নি।");
+}
 
-    if(!response.ok){
-      if(result.error==="INSUFFICIENT_BALANCE"){
-        const shortfall=Number(result.shortfall||0);
-        selectedPlan=planName;
-        $("depositAmount").value=String(shortfall);
-        showPage("deposit");
-        message("depositMsg","এই VIP Plan কিনতে আরও "+money(shortfall)+" জমা দিতে হবে।");
-        return;
-      }
-      throw new Error(result.error||"VIP কেনা যায়নি।");
-    }
+await refreshProfile();
+alert(result.message);
+showPage("plans");
 
-    await refreshProfile();
-    alert(result.message);
-    showPage("plans");
+}catch(e){
+console.error("VIP purchase failed:",e);
+alert("সমস্যা: "+e.message);
+}
+}
 
-  }catch(e){
-    console.error("VIP purchase failed:",e);
-    alert("সমস্যা: "+e.message);
-  }
-  }
 $("vipModalClose").onclick=closeVipDetails;
-$("vipModalBackdrop").addEventListener("click",e=>{if(e.target.id==="vipModalBackdrop")closeVipDetails();});
+$("vipModalBackdrop").addEventListener("click",e=>{
+if(e.target.id==="vipModalBackdrop")closeVipDetails();
+});
 $("vipModalBuy").onclick=()=>purchasePlan(Number($("vipModalBuy").dataset.price||0));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVipDetails();});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeVipDetails();
+});
 
 $("copyNumber").onclick=async()=>{
-try{await navigator.clipboard.writeText("01980371630");alert("Nagad নম্বর কপি হয়েছে。");}
-catch{alert("নম্বর: 01980371630");}
+try{
+await navigator.clipboard.writeText("01980371630");
+alert("Nagad নম্বর কপি হয়েছে।");
+}catch{
+alert("নম্বর: 01980371630");
+}
 };
 
 $("sendDeposit").onclick=async()=>{
 try{
-const amount=Number($("depositAmount").value),txn=$("depositTxn").value.trim().toUpperCase();
-if(!Number.isFinite(amount)||amount<10||amount>50000)throw Error("১০ থেকে ৫০,০০০ টাকার মধ্যে পরিমাণ লিখুন।");
+const amount=Number($("depositAmount").value);
+const txn=$("depositTxn").value.trim().toUpperCase();
+
+if(!Number.isFinite(amount)||amount<10||amount>50000)
+throw Error("১০ থেকে ৫০,০০০ টাকার মধ্যে পরিমাণ লিখুন।");
 if(txn.length<5)throw Error("সঠিক Transaction ID লিখুন।");
-await addDoc(collection(db,"deposits"),{uid:auth.currentUser.uid,email:auth.currentUser.email,amount,txnId:txn,planName:selectedPlan||"",status:"pending",createdAt:serverTimestamp()});
+
+await addDoc(collection(db,"deposits"),{
+uid:auth.currentUser.uid,
+email:auth.currentUser.email,
+amount,
+txnId:txn,
+planName:selectedPlan||"",
+status:"pending",
+createdAt:serverTimestamp()
+});
+
 selectedPlan="";
 message("depositMsg","অনুরোধ জমা হয়েছে। Admin যাচাই না করা পর্যন্ত Wallet-এ টাকা যোগ হবে না।");
 $("depositTxn").value="";
 await loadMyDeposits();
-}catch(e){message("depositMsg","সমস্যা: "+e.message);}
+
+}catch(e){
+message("depositMsg","সমস্যা: "+e.message);
+}
 };
 
 async function loadMyDeposits(){
-const host=$("myDeposits");host.textContent="লোড হচ্ছে...";
+const host=$("myDeposits");
+host.textContent="লোড হচ্ছে...";
+
 try{
 const q=query(collection(db,"deposits"),where("uid","==",auth.currentUser.uid));
-const s=await getDocs(q);host.replaceChildren();
-if(s.empty){host.textContent="কোনো Deposit নেই।";return;}
+const s=await getDocs(q);
+host.replaceChildren();
+
+if(s.empty){
+host.textContent="কোনো Deposit নেই।";
+return;
+}
+
 s.forEach(x=>{
 const v=x.data(),d=document.createElement("div");
-d.className="item";d.textContent=`${money(v.amount)} · ${v.status} · ${v.txnId}`;
+d.className="item";
+d.textContent=`${money(v.amount)} · ${v.status} · ${v.txnId}`;
 host.appendChild(d);
 });
-}catch(e){host.textContent="লোড করা যায়নি: "+e.message;}
+
+}catch(e){
+host.textContent="লোড করা যায়নি: "+e.message;
+}
 }
 
 async function loadTasks(){
-const host=$("taskList");host.textContent="লোড হচ্ছে...";
+const host=$("taskList");
+host.textContent="লোড হচ্ছে...";
+
 try{
-const s=await getDocs(collection(db,"tasks"));host.replaceChildren();
-if(s.empty){host.textContent="এখনো কোনো কাজ প্রকাশ করা হয়নি।";return;}
+const s=await getDocs(collection(db,"tasks"));
+host.replaceChildren();
+
+if(s.empty){
+host.textContent="এখনো কোনো কাজ প্রকাশ করা হয়নি।";
+return;
+}
+
 for(const x of s.docs){
-const t=x.data(),d=document.createElement("div");d.className="item";
+const t=x.data(),d=document.createElement("div");
+d.className="item";
+
 d.innerHTML=`<b>${esc(t.title)}</b><p>${esc(t.description)}</p><div class="row"><b>${money(t.reward)}</b><button class="primary">কাজের প্রমাণ জমা দিন</button></div><small class="muted">Admin অনুমোদনের পর পুরস্কার যোগ হবে।</small>`;
+
 d.querySelector("button").onclick=async()=>{
 const proof=prompt("কাজের প্রমাণ/বিবরণ লিখুন:");
 if(!proof||!proof.trim())return;
+
 try{
-await addDoc(collection(db,"claims"),{uid:auth.currentUser.uid,email:auth.currentUser.email,taskId:x.id,taskTitle:t.title,proof:proof.trim(),status:"pending",createdAt:serverTimestamp()});
+await addDoc(collection(db,"claims"),{
+uid:auth.currentUser.uid,
+email:auth.currentUser.email,
+taskId:x.id,
+taskTitle:t.title,
+proof:proof.trim(),
+status:"pending",
+createdAt:serverTimestamp()
+});
 alert("Claim জমা হয়েছে। Admin যাচাই করবেন।");
-}catch(e){alert("সমস্যা: "+e.message);}
+}catch(e){
+alert("সমস্যা: "+e.message);
+}
 };
+
 host.appendChild(d);
 }
-}catch(e){host.textContent="কাজ লোড করা যায়নি: "+e.message;}
+
+}catch(e){
+host.textContent="কাজ লোড করা যায়নি: "+e.message;
+}
 }
 
 $("publishTask").onclick=async()=>{
 try{
 if(profile?.role!=="admin")throw Error("শুধু Admin কাজ প্রকাশ করতে পারবেন।");
-const title=$("taskTitle").value.trim(),description=$("taskDescription").value.trim(),reward=Number($("taskReward").value);
-if(!title||!description||!Number.isFinite(reward)||reward<0||reward>5000)throw Error("সঠিক নাম, বিবরণ ও ০–৫০০০ টাকার পুরস্কার দিন।");
-await addDoc(collection(db,"tasks"),{title,description,reward,active:true,createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});
+
+const title=$("taskTitle").value.trim();
+const description=$("taskDescription").value.trim();
+const reward=Number($("taskReward").value);
+
+if(!title||!description||!Number.isFinite(reward)||reward<0||reward>5000)
+throw Error("সঠিক নাম, বিবরণ ও ০–৫০০০ টাকার পুরস্কার দিন।");
+
+await addDoc(collection(db,"tasks"),{
+title,description,reward,active:true,
+createdAt:serverTimestamp(),
+createdBy:auth.currentUser.uid
+});
+
 message("taskAdminMsg","কাজ প্রকাশ হয়েছে।");
-$("taskTitle").value="";$("taskDescription").value="";$("taskReward").value="";
+$("taskTitle").value="";
+$("taskDescription").value="";
+$("taskReward").value="";
 await loadTasks();
-}catch(e){message("taskAdminMsg","সমস্যা: "+e.message);}
+
+}catch(e){
+message("taskAdminMsg","সমস্যা: "+e.message);
+}
 };
 
-async function adminOnly(){if(profile?.role!=="admin")throw Error("Admin অনুমতি নেই।");}
-
+async function adminOnly(){
+if(profile?.role!=="admin")throw Error("Admin অনুমতি নেই।");
+}
 
 async function approveDeposit(id,approve){
-  await adminOnly();
-  const ref=doc(db,"deposits",id);
+await adminOnly();
+const ref=doc(db,"deposits",id);
 
-  await runTransaction(db,async tx=>{
-    const s=await tx.get(ref);
+await runTransaction(db,async tx=>{
+const s=await tx.get(ref);
+if(!s.exists()||s.data().status!=="pending")
+throw Error("এই অনুরোধটি আর Pending নেই।");
 
-    if(!s.exists()||s.data().status!=="pending")
-      throw Error("এই অনুরোধটি আর Pending নেই");
+const v=s.data();
+let u=null,us=null;
 
-    const v=s.data();
-    let u=null,us=null;
+if(approve){
+u=doc(db,"users",v.uid);
+us=await tx.get(u);
+if(!us.exists())throw Error("সদস্য পাওয়া যায়নি।");
+}
 
-    if(approve){
-      u=doc(db,"users",v.uid);
-      us=await tx.get(u);
+if(approve){
+const changes={
+balance:Number(us.data().balance||0)+Number(v.amount)
+};
+if(v.planName)changes.activePlan=v.planName;
+tx.update(u,changes);
+}
 
-      if(!us.exists())
-        throw Error("সদস্য পাওয়া যায়নি");
-    }
-
-    if(approve){
-      const changes={
-        balance:Number(us.data().balance||0)+Number(v.amount)
-      };
-
-      if(v.planName) changes.activePlan=v.planName;
-
-      tx.update(u,changes);
-    }
-
-    tx.update(ref,{
-      status:approve?"approved":"rejected",
-      reviewedAt:serverTimestamp(),
-      reviewedBy:auth.currentUser.uid
-    });
-  });
-  }
-  
+tx.update(ref,{
+status:approve?"approved":"rejected",
+reviewedAt:serverTimestamp(),
+reviewedBy:auth.currentUser.uid
+});
+});
+}
 
 async function approveClaim(id,approve){
 await adminOnly();
 const ref=doc(db,"claims",id);
+
 await runTransaction(db,async tx=>{
 const s=await tx.get(ref);
-if(!s.exists()||s.data().status!=="pending")throw Error("এই Claim আর Pending নেই।");
-const v=s.data();let reward=0;
+if(!s.exists()||s.data().status!=="pending")
+throw Error("এই Claim আর Pending নেই।");
+
+const v=s.data();
+let reward=0;
+
 if(approve){
-const taskRef=doc(db,"tasks",v.taskId),taskSnap=await tx.get(taskRef);
+const taskRef=doc(db,"tasks",v.taskId);
+const taskSnap=await tx.get(taskRef);
 if(!taskSnap.exists())throw Error("কাজটি পাওয়া যায়নি।");
 reward=Number(taskSnap.data().reward||0);
 }
-tx.update(ref,{status:approve?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid,rewardApproved:reward});
+
+tx.update(ref,{
+status:approve?"approved":"rejected",
+reviewedAt:serverTimestamp(),
+reviewedBy:auth.currentUser.uid,
+rewardApproved:reward
+});
+
 if(approve){
-const u=doc(db,"users",v.uid),us=await tx.get(u);
+const u=doc(db,"users",v.uid);
+const us=await tx.get(u);
 if(!us.exists())throw Error("সদস্য পাওয়া যায়নি।");
 tx.update(u,{balance:Number(us.data().balance||0)+reward});
 }
@@ -594,102 +721,202 @@ tx.update(u,{balance:Number(us.data().balance||0)+reward});
 }
 
 async function loadAdmin(){
-try{await adminOnly();}catch(e){$("adminDeposits").textContent=e.message;return;}
-const specs=[["deposits","adminDeposits","amount","approveDeposit"],["claims","adminClaims","rewardApproved","approveClaim"],["withdrawals","adminWithdrawals","amount","reviewWithdraw"]];
+try{
+await adminOnly();
+}catch(e){
+$("adminDeposits").textContent=e.message;
+return;
+}
+
+const specs=[
+["deposits","adminDeposits","amount","approveDeposit"],
+["claims","adminClaims","rewardApproved","approveClaim"],
+["withdrawals","adminWithdrawals","amount","reviewWithdraw"]
+];
+
 for(const [coll,hostId,field,fn] of specs){
-const host=$(hostId);host.textContent="লোড হচ্ছে...";
+const host=$(hostId);
+host.textContent="লোড হচ্ছে...";
+
 try{
 const s=await getDocs(query(collection(db,coll),where("status","==","pending")));
 host.replaceChildren();
-if(s.empty){host.textContent="কোনো Pending অনুরোধ নেই।";continue;}
+
+if(s.empty){
+host.textContent="কোনো Pending অনুরোধ নেই।";
+continue;
+}
+
 s.forEach(x=>{
-const v=x.data(),d=document.createElement("div");d.className="item";
+const v=x.data(),d=document.createElement("div");
+d.className="item";
+
 let detail=coll==="deposits"?`Txn: ${v.txnId}`:coll==="claims"?`প্রমাণ: ${v.proof}`:`নম্বর: ${v.number}`;
 let showAmount=coll==="claims"?(v.taskId?"কাজের পুরস্কার Admin যাচাই করবেন":""):money(v[field]);
+
 d.innerHTML=`<b>${esc(v.email||v.uid)}</b><p>${esc(showAmount)} · ${esc(detail)}</p><button class="primary">Approve</button><button class="danger">Reject</button>`;
+
 d.querySelector(".primary").onclick=async()=>{
 try{
 if(fn==="reviewWithdraw")await reviewWithdraw(x.id,true);
 else if(fn==="approveDeposit")await approveDeposit(x.id,true);
 else await approveClaim(x.id,true);
-await loadAdmin();await refreshProfile();
-}catch(e){alert(e.message);}
+
+await loadAdmin();
+await refreshProfile();
+
+}catch(e){
+alert(e.message);
+}
 };
+
 d.querySelector(".danger").onclick=async()=>{
 try{
 if(fn==="reviewWithdraw")await reviewWithdraw(x.id,false);
 else if(fn==="approveDeposit")await approveDeposit(x.id,false);
 else await approveClaim(x.id,false);
+
 await loadAdmin();
-}catch(e){alert(e.message);}
+
+}catch(e){
+alert(e.message);
+}
 };
+
 host.appendChild(d);
 });
-}catch(e){host.textContent="লোড করা যায়নি: "+e.message;}
+
+}catch(e){
+host.textContent="লোড করা যায়নি: "+e.message;
+}
 }
 }
 
+/* Withdraw request জমা দেওয়ার সময় Wallet থেকে টাকা কেটে রাখা হবে।
+   Admin Reject করলেও টাকা ফেরত যাবে না। */
 async function reviewWithdraw(id,approve){
 await adminOnly();
 const ref=doc(db,"withdrawals",id);
+
 await runTransaction(db,async tx=>{
 const s=await tx.get(ref);
-if(!s.exists()||s.data().status!=="pending")throw Error("অনুরোধটি Pending নেই।");
-const v=s.data(),u=doc(db,"users",v.uid),us=await tx.get(u);
-if(!us.exists())throw Error("সদস্য পাওয়া যায়নি।");
-if(approve){
-const bal=Number(us.data().balance||0);
-if(bal<v.amount)throw Error("সদস্যের পর্যাপ্ত ব্যালেন্স নেই।");
-tx.update(u,{balance:bal-Number(v.amount)});
-}
-tx.update(ref,{status:approve?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+if(!s.exists()||s.data().status!=="pending")
+throw Error("অনুরোধটি Pending নেই।");
+
+tx.update(ref,{
+status:approve?"approved":"rejected",
+reviewedAt:serverTimestamp(),
+reviewedBy:auth.currentUser.uid
+});
 });
 }
 
 $("sendWithdraw").onclick=async()=>{
 try{
-const amount=Number($("withdrawAmount").value),number=$("withdrawNumber").value.trim();
-if(!Number.isFinite(amount)||amount<=0||amount>Number(profile?.balance||0))throw Error("Wallet ব্যালেন্সের মধ্যে সঠিক পরিমাণ দিন।");
+const amount=Number($("withdrawAmount").value);
+const number=$("withdrawNumber").value.trim();
+
+if(!Number.isFinite(amount)||amount<=0||amount>Number(profile?.balance||0))
+throw Error("Wallet ব্যালেন্সের মধ্যে সঠিক পরিমাণ দিন।");
 if(number.length<8)throw Error("পেমেন্ট নম্বর লিখুন।");
-await addDoc(collection(db,"withdrawals"),{uid:auth.currentUser.uid,email:auth.currentUser.email,amount,number,status:"pending",createdAt:serverTimestamp()});
-message("withdrawMsg","Withdraw request জমা হয়েছে।");
-$("withdrawAmount").value="";$("withdrawNumber").value="";
-}catch(e){message("withdrawMsg","সমস্যা: "+e.message);}
+
+const userRef=doc(db,"users",auth.currentUser.uid);
+const withdrawRef=doc(collection(db,"withdrawals"));
+
+await runTransaction(db,async tx=>{
+const userSnap=await tx.get(userRef);
+if(!userSnap.exists())throw Error("সদস্যের অ্যাকাউন্ট পাওয়া যায়নি।");
+
+const currentBalance=Number(userSnap.data().balance||0);
+if(amount>currentBalance)throw Error("Wallet-এ পর্যাপ্ত টাকা নেই।");
+
+tx.update(userRef,{balance:currentBalance-amount});
+tx.set(withdrawRef,{
+uid:auth.currentUser.uid,
+email:auth.currentUser.email,
+amount,
+number,
+status:"pending",
+createdAt:serverTimestamp()
+});
+});
+
+await refreshProfile();
+message("withdrawMsg","অনুরোধ জমা হয়েছে। Wallet থেকে টাকা কেটে রাখা হয়েছে। Admin Reject করলেও টাকা ফেরত দেওয়া হবে না।");
+$("withdrawAmount").value="";
+$("withdrawNumber").value="";
+
+}catch(e){
+message("withdrawMsg","সমস্যা: "+e.message);
+}
 };
 
 async function loadHistory(){
-const host=$("historyList");host.textContent="লোড হচ্ছে...";
+const host=$("historyList");
+host.textContent="লোড হচ্ছে...";
+
 try{
 const names=["deposits","claims","withdrawals"],all=[];
+
 for(const c of names){
 const s=await getDocs(query(collection(db,c),where("uid","==",auth.currentUser.uid)));
+
 s.forEach(x=>{
 const v=x.data();
-all.push({type:c,status:v.status,amount:v.amount??v.rewardApproved??0,txn:v.txnId||v.taskTitle||v.number||""});
+all.push({
+type:c,
+status:v.status,
+amount:v.amount??v.rewardApproved??0,
+txn:v.txnId||v.taskTitle||v.number||""
+});
 });
 }
+
 host.replaceChildren();
-if(!all.length){host.textContent="এখনো কোনো History নেই।";return;}
+
+if(!all.length){
+host.textContent="এখনো কোনো History নেই।";
+return;
+}
+
 all.reverse().forEach(v=>{
-const d=document.createElement("div");d.className="item";
+const d=document.createElement("div");
+d.className="item";
 d.textContent=`${v.type} · ${money(v.amount)} · ${v.status} · ${v.txn}`;
 host.appendChild(d);
 });
-}catch(e){host.textContent="History লোড করা যায়নি: "+e.message;}
+
+}catch(e){
+host.textContent="History লোড করা যায়নি: "+e.message;
+}
 }
 
 $("sendSupport").onclick=async()=>{
 try{
 const text=$("supportText").value.trim();
 if(!text)throw Error("সমস্যা লিখুন।");
-await addDoc(collection(db,"support"),{uid:auth.currentUser.uid,email:auth.currentUser.email,message:text,status:"open",createdAt:serverTimestamp()});
+
+await addDoc(collection(db,"support"),{
+uid:auth.currentUser.uid,
+email:auth.currentUser.email,
+message:text,
+status:"open",
+createdAt:serverTimestamp()
+});
+
 message("supportMsg","আপনার বার্তা জমা হয়েছে।");
 $("supportText").value="";
-}catch(e){message("supportMsg","সমস্যা: "+e.message);}
+
+}catch(e){
+message("supportMsg","সমস্যা: "+e.message);
+}
 };
 
 $("adminOpen").onclick=()=>showPage("admin");
 $("logout").onclick=$("logout2").onclick=()=>signOut(auth);
+
 </script>
 </body>
 </html>
+
+
