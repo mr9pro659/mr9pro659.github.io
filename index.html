@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -28,6 +29,7 @@ h3{margin:0 0 9px}
 label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
 input,textarea{width:100%;border:1px solid #dfe4eb;border-radius:12px;padding:13px;background:#fff;color:var(--ink)}
 button.primary{border:0;background:var(--red);color:white;padding:12px 16px;border-radius:12px;font-weight:800}
+.download-link{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:15px 16px;border-radius:12px;font-weight:800}
 button.secondary{border:0;background:#eef1f5;color:#354052;padding:12px 15px;border-radius:12px;font-weight:700}
 button.danger{border:0;background:#a82a32;color:white;padding:11px 14px;border-radius:11px;font-weight:700}
 .full{width:100%;margin-top:12px}
@@ -91,6 +93,37 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 .vip-estimate strong{font-size:24px}
 .vip-modal .vip-buy-btn{width:100%;min-height:60px;border-radius:17px;font-size:18px}
 @media(max-width:360px){.vip-banner h3{font-size:22px}.vip-emblem{font-size:48px}.vip-card-title h3{font-size:20px}.vip-actions{grid-template-columns:1fr 1fr}.vip-actions button{font-size:14px}}
+
+
+/* Account page: clean profile layout inspired by the supplied reference */
+#profile{padding-top:4px}
+#profile>h2{display:none}
+.profile-topbar{display:flex;align-items:center;justify-content:center;position:relative;background:#fff;margin:-15px -15px 18px;padding:18px 12px;font-size:22px;font-weight:900;letter-spacing:.4px}
+.profile-back{position:absolute;left:15px;border:0;background:#f0f3f8;color:#172033;width:48px;height:48px;border-radius:15px;font-size:25px}
+.profile-hero{background:#fff;border-radius:30px;overflow:hidden;text-align:center;margin:0 0 17px;box-shadow:0 6px 22px #17203308;padding-bottom:25px}
+.profile-cover{height:145px;background:linear-gradient(120deg,#fff0ef,#f1f4fb)}
+.profile-avatar{width:142px;height:142px;border-radius:50%;border:7px solid #fff;background:#df3438;color:#fff;font-size:46px;font-weight:300;display:grid;place-items:center;margin:-75px auto 15px;position:relative;box-shadow:0 8px 22px #df343833}
+.profile-avatar:after{content:"✓";position:absolute;right:-2px;bottom:0;width:38px;height:38px;border:4px solid #fff;border-radius:50%;background:#1769b5;color:white;font-size:22px;font-weight:900;display:grid;place-items:center}
+.profile-hero h3{font-size:27px;margin:0 0 5px;color:#172033}
+.profile-subtitle{color:#758194;font-weight:700;font-size:15px;overflow-wrap:anywhere;padding:0 18px}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 25px}
+.profile-stat{background:#fff;border-radius:23px;min-width:0;text-align:center;padding:17px 5px 13px;box-shadow:0 5px 17px #17203308;position:relative;overflow:hidden}
+.profile-stat:after{content:"";position:absolute;bottom:0;left:15%;right:15%;height:5px;border-radius:8px 8px 0 0;background:var(--stat-color,#0b9b70)}
+.profile-stat strong{display:block;font-size:20px;font-weight:900;color:var(--stat-color,#0b9b70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-stat span{display:block;font-size:11px;color:#758194;font-weight:900;letter-spacing:.4px;margin-top:8px}
+.profile-section-label{font-size:15px;font-weight:900;letter-spacing:1px;color:#758194;margin:25px 8px 13px}
+.profile-menu{background:#fff;border-radius:28px;padding:5px 17px;margin:0 0 18px;box-shadow:0 5px 18px #17203308}
+.profile-menu-row{width:100%;display:flex;align-items:center;gap:15px;padding:19px 0;border:0;border-bottom:1px solid #f2f3f6;background:transparent;text-align:left;color:#172033;font-size:17px;font-weight:800}
+.profile-menu-row:last-child{border-bottom:0}
+.profile-menu-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:#fff0ef;color:#df3438}
+.profile-menu-row .arrow{margin-left:auto;color:#c6ccd5;font-size:26px;font-weight:400}
+.profile-menu-icon.blue{background:#edf5ff;color:#1769b5}
+.profile-menu-icon.gold{background:#fff7e8;color:#e3a21b}
+.profile-menu-icon.dark{background:#f1f2f4;color:#172033}
+.profile-signout{width:100%;border:0;border-radius:22px;padding:18px;background:#fff0ef;color:#df3438;font-size:18px;font-weight:900;margin:10px 0 15px}
+.profile-signout span{margin-right:9px}
+#profile .profile-admin{width:100%;margin:0 0 12px}
+@media(max-width:380px){.profile-stats{gap:6px}.profile-stat strong{font-size:16px}.profile-stat span{font-size:9px}.profile-menu-row{font-size:15px}}
 
 </style>
 </head>
@@ -201,14 +234,45 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 </section>
 
 <section id="profile" class="page">
-<h2>My Account</h2>
-<div class="card">
-<p><b>নাম:</b> <span id="profileName">-</span></p>
-<p><b>Email:</b> <span id="profileEmail">-</span></p>
-<p><b>Member ID:</b> <span id="profileId">-</span></p>
-<p><b>Membership:</b> <span id="profilePlan">-</span></p>
-<button class="danger" id="logout2">Logout</button>
-<button id="adminOpen" class="primary full hidden">Admin Panel খুলুন</button>
+<div class="profile-topbar">
+  <button class="profile-back" type="button" data-go="home" aria-label="Back">‹</button>
+  ACCOUNT
+</div>
+<div class="profile-hero">
+  <div class="profile-cover"></div>
+  <div class="profile-avatar" id="profileAvatar">MR</div>
+  <h3 id="profileDisplayName">Member</h3>
+  <div class="profile-subtitle" id="profileDisplayEmail">-</div>
+</div>
+<div class="profile-stats">
+  <div class="profile-stat" style="--stat-color:#16a77d"><strong id="profileIncome">৳0</strong><span>INCOME</span></div>
+  <div class="profile-stat" style="--stat-color:#e3a21b"><strong id="profileDeposits">৳0</strong><span>DEPOSIT</span></div>
+  <div class="profile-stat" style="--stat-color:#1769b5"><strong id="profileRefers">0</strong><span>REFERS</span></div>
+  <div class="profile-stat" style="--stat-color:#df3438"><strong id="profilePaid">৳0</strong><span>PAID</span></div>
+</div>
+
+<div class="profile-section-label">FINANCE &amp; ACTIVITY</div>
+<div class="profile-menu">
+  <button class="profile-menu-row" type="button" data-go="plans"><span class="profile-menu-icon">♛</span><span>Membership Plans</span><span class="arrow">›</span></button>
+  <button class="profile-menu-row" type="button" data-go="history"><span class="profile-menu-icon blue">▤</span><span>Transaction History</span><span class="arrow">›</span></button>
+  <button class="profile-menu-row" type="button" data-go="history"><span class="profile-menu-icon gold">◔</span><span>Earnings Analysis</span><span class="arrow">›</span></button>
+</div>
+
+<div class="profile-section-label">PREFERENCES &amp; SUPPORT</div>
+<div class="profile-menu">
+  <button class="profile-menu-row" type="button" id="profileAccountInfo"><span class="profile-menu-icon dark">⚙</span><span>Account Settings</span><span class="arrow">›</span></button>
+  <button class="profile-menu-row" type="button" data-go="support"><span class="profile-menu-icon blue">☏</span><span>Customer Support</span><span class="arrow">›</span></button>
+  <button class="profile-menu-row" type="button" data-go="support"><span class="profile-menu-icon">⌘</span><span>Developer Contact</span><span class="arrow">›</span></button>
+</div>
+
+<div class="profile-section-label">OTHERS</div>
+<div class="profile-menu">
+  <a class="profile-menu-row" href="https://drive.google.com/uc?export=download&amp;id=1aHCKU8ap9mMJtPXuaISbqLZWo2L4pc-n" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="profile-menu-icon blue">▶</span><span>Install Our APK</span><span class="arrow">›</span></a>
+</div>
+<button id="adminOpen" class="primary profile-admin hidden">Admin Panel খুলুন</button>
+<button class="profile-signout" id="logout2" type="button"><span>⏻</span>Secure Sign Out</button>
+<div class="hidden">
+  <span id="profileName">-</span><span id="profileEmail">-</span><span id="profileId">-</span><span id="profilePlan">-</span>
 </div>
 </section>
 
@@ -243,10 +307,10 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 </main>
 
 <nav class="bottom">
-<button class="nav active" data-go="home"><span>⌂</span>Home</button>
-<button class="nav" data-go="plans"><span>♛</span>Plans</button>
-<button class="nav" data-go="work"><span>▣</span>Work</button>
-<button class="nav" data-go="profile"><span>●</span>Account</button>
+<button class="nav active" data-go="home"><span>⌂</span>HOME</button>
+<button class="nav" data-go="work"><span>▣</span>WORK</button>
+<button class="nav" data-go="deposit"><span>▰</span>WALLET</button>
+<button class="nav" data-go="profile"><span>●</span>PROFILE</button>
 </nav>
 </div>
 
@@ -314,6 +378,7 @@ if(name==="deposit")loadMyDeposits();
 if(name==="work")loadTasks();
 if(name==="history")loadHistory();
 if(name==="admin")loadAdmin();
+if(name==="profile")loadProfileStats();
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
 
@@ -352,6 +417,10 @@ $("hello").textContent=profile.name||"Member";
 $("balance").textContent=money(profile.balance);
 $("profileName").textContent=profile.name||"Member";
 $("profileEmail").textContent=user.email||"";
+$("profileDisplayName").textContent=profile.name||"Member";
+$("profileDisplayEmail").textContent=user.email||"";
+const initials=(profile.name||"MR").trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0)).join("").toUpperCase();
+$("profileAvatar").textContent=initials||"MR";
 $("profileId").textContent=user.uid;
 $("profilePlan").textContent=profile.activePlan||"None";
 $("adminOpen").classList.toggle("hidden",profile.role!=="admin");
@@ -368,7 +437,33 @@ $("auth").classList.remove("hidden");
 }
 });
 
-  async function refreshProfile(){if(auth.currentUser)await getProfile(auth.currentUser);}
+async function loadProfileStats(){
+  if(!auth.currentUser)return;
+  const uid=auth.currentUser.uid;
+  const totals={income:0,deposits:0,paid:0};
+  try{
+    const [claimsSnap,depositsSnap,withdrawalsSnap]=await Promise.all([
+      getDocs(query(collection(db,"claims"),where("uid","==",uid))),
+      getDocs(query(collection(db,"deposits"),where("uid","==",uid))),
+      getDocs(query(collection(db,"withdrawals"),where("uid","==",uid)))
+    ]);
+    claimsSnap.forEach(x=>{const v=x.data();if(v.status==="approved")totals.income+=Number(v.rewardApproved||0);});
+    depositsSnap.forEach(x=>{const v=x.data();if(v.status==="approved")totals.deposits+=Number(v.amount||0);});
+    withdrawalsSnap.forEach(x=>{const v=x.data();if(v.status==="approved")totals.paid+=Number(v.amount||0);});
+    $("profileIncome").textContent=formatTaka(totals.income);
+    $("profileDeposits").textContent=formatTaka(totals.deposits);
+    $("profilePaid").textContent=formatTaka(totals.paid);
+    $("profileRefers").textContent="0";
+  }catch(e){
+    console.warn("Profile statistics could not be loaded:",e);
+    $("profileIncome").textContent="—";
+    $("profileDeposits").textContent="—";
+    $("profilePaid").textContent="—";
+    $("profileRefers").textContent="—";
+  }
+}
+
+async function refreshProfile(){if(auth.currentUser)await getProfile(auth.currentUser);}
 
 function activePlanExpiryMillis(userProfile){
   if(!userProfile || !userProfile.activePlan || userProfile.activePlan==="None") return 0;
@@ -735,6 +830,9 @@ $("supportText").value="";
 };
 
 $("adminOpen").onclick=()=>showPage("admin");
+$("profileAccountInfo").onclick=()=>{
+  alert("নাম: "+($("profileName").textContent||"-")+"\\nEmail: "+($("profileEmail").textContent||"-")+"\\nMember ID: "+($("profileId").textContent||"-")+"\\nMembership: "+($("profilePlan").textContent||"-"));
+};
 $("logout").onclick=$("logout2").onclick=()=>signOut(auth);
 </script>
 </body>
