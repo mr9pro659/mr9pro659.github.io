@@ -489,15 +489,20 @@ if(password.length<6)throw Error("Password কমপক্ষে ৬ অক্�
 const enteredReferral=$("referralCode").value.trim().toUpperCase();
 let referredBy=null;
 if(enteredReferral){
-  const refSnap=await getDocs(query(collection(db,"users"),where("referralCode","==",enteredReferral)));
-  if(refSnap.empty)throw Error("Referral Code সঠিক নয়।");
-  const refDoc=refSnap.docs[0];
-  if(refDoc.id===auth.currentUser?.uid)throw Error("নিজের Referral Code ব্যবহার করা যাবে না।");
-  referredBy=refDoc.id;
+  // Referral codes are stored separately so members do not need permission
+  // to read other members' private user documents.
+  const refSnap=await getDoc(doc(db,"referralCodes",enteredReferral));
+  if(!refSnap.exists())throw Error("Referral Code সঠিক নয় অথবা এখনো সক্রিয় হয়নি।");
+  referredBy=refSnap.data().uid;
+  if(referredBy===auth.currentUser?.uid)throw Error("নিজের Referral Code ব্যবহার করা যাবে না।");
 }
 const c=await createUserWithEmailAndPassword(auth,email,password);
 const ownReferralCode=("MR9"+c.user.uid.replace(/[^a-zA-Z0-9]/g,"").slice(-7)).toUpperCase();
 await setDoc(doc(db,"users",c.user.uid),{name,email,role:"user",balance:0,activePlan:"None",referralCode:ownReferralCode,referredBy,createdAt:serverTimestamp()});
+await setDoc(doc(db,"referralCodes",ownReferralCode),{uid:c.user.uid});
+if(referredBy){
+  await setDoc(doc(db,"referralLinks",c.user.uid),{referrerUid:referredBy,referredUid:c.user.uid,referredName:name,referralCode:enteredReferral,status:"pending",createdAt:serverTimestamp()});
+}
 }else await signInWithEmailAndPassword(auth,email,password);
 }catch(e){message("authMessage","সমস্যা: "+(e.message||e.code));}
 };
@@ -510,9 +515,17 @@ return getProfile(user);
 }
 profile=s.data();
 if(!profile.referralCode){
-  const generated=("MR9"+user.uid.replace(/[^a-zA-Z0-9]/g,"").slice(-7)).toUpperCase();
-  await setDoc(r,{referralCode:generated},{merge:true});
-  profile.referralCode=generated;
+  // Do not update /users/{uid}: member updates are intentionally blocked
+  // by Firestore rules to protect wallet, VIP and referral fields.
+  profile.referralCode=("MR9"+user.uid.replace(/[^a-zA-Z0-9]/g,"").slice(-7)).toUpperCase();
+}
+// Publish only the code-to-UID mapping, never the private user document.
+const codeRef=doc(db,"referralCodes",profile.referralCode);
+const codeSnap=await getDoc(codeRef);
+if(!codeSnap.exists()){
+  await setDoc(codeRef,{uid:user.uid});
+}else if(codeSnap.data().uid!==user.uid){
+  throw new Error("Referral code mapping conflict. Admin-এর সাহায্য নিন।");
 }
 $("hello").textContent=profile.name||"Member";
 $("balance").textContent=money(profile.balance);
@@ -547,7 +560,7 @@ async function loadProfileStats(){
       getDocs(query(collection(db,"claims"),where("uid","==",uid))),
       getDocs(query(collection(db,"deposits"),where("uid","==",uid))),
       getDocs(query(collection(db,"withdrawals"),where("uid","==",uid))),
-      getDocs(query(collection(db,"users"),where("referredBy","==",uid)))
+      getDocs(query(collection(db,"referralLinks"),where("referrerUid","==",uid)))
     ]);
     claimsSnap.forEach(x=>{const v=x.data();if(v.status==="approved")totals.income+=Number(v.rewardApproved||0);});
     depositsSnap.forEach(x=>{const v=x.data();if(v.status==="approved")totals.deposits+=Number(v.amount||0);});
@@ -578,9 +591,9 @@ async function loadReferralPage(){
   $("shareSms").href="sms:?body="+shareText;$("shareEmail").href="mailto:?subject="+encodeURIComponent("Join MR9PRO")+"&body="+shareText;
   const host=$("myReferralNetwork");host.innerHTML='<div class="ref-empty">লোড হচ্ছে...</div>';
   try{
-    const snap=await getDocs(query(collection(db,"users"),where("referredBy","==",auth.currentUser.uid)));
+    const snap=await getDocs(query(collection(db,"referralLinks"),where("referrerUid","==",auth.currentUser.uid)));
     let valid=0,pending=0;host.replaceChildren();
-    snap.forEach(ds=>{const u=ds.data(),active=!!(u.activePlan&&u.activePlan!=="None");if(active)valid++;else pending++;const row=document.createElement("div");row.className="ref-member";const left=document.createElement("div"),right=document.createElement("b");left.textContent=u.name||"MR9PRO Member";right.textContent=active?"VIP Active":"Pending";right.style.color=active?"#119b72":"#d99a16";row.append(left,right);host.appendChild(row);});
+    snap.forEach(ds=>{const u=ds.data();const active=u.status==="active";if(active)valid++;else pending++;const row=document.createElement("div");row.className="ref-member";const left=document.createElement("div"),right=document.createElement("b");left.textContent=u.referredName||"MR9PRO Member";right.textContent=active?"VIP Active":"Pending";right.style.color=active?"#119b72":"#d99a16";row.append(left,right);host.appendChild(row);});
     $("validRefers").textContent=String(valid);$("pendingRefers").textContent=String(pending);$("networkCount").textContent=String(snap.size);
     if(!snap.size)host.innerHTML='<div class="ref-empty"><span class="emptyico">♙＋</span>No referrals found yet.</div>';
   }catch(e){host.innerHTML='<div class="ref-empty">নেটওয়ার্ক লোড করা যায়নি: '+esc(e.message)+'</div>';}
