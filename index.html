@@ -262,9 +262,12 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 </section>
 
 <section id="work" class="page">
-<h2>Available Work & Claim</h2>
+<h2>VIP Daily Tasks</h2>
+<p class="muted">প্রতিটি চালু VIP-এর দৈনিক নির্ধারিত Task বাংলাদেশ সময় রাত ১২টা থেকে পাওয়া যাবে। Take Task চাপলে পুরস্কার সঙ্গে সঙ্গে Wallet-এ যোগ হবে। প্রতিটি Task দিনে একবারই নেওয়া যাবে।</p>
+<div id="vipTaskList"></div>
+<div class="card"><h3>Other Available Work & Claim</h3>
 <p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে। প্রতিদিন ৳১০০ বা অন্য কোনো নির্দিষ্ট আয়ের নিশ্চয়তা নেই।</p>
-<div id="taskList"></div>
+<div id="taskList"></div></div>
 </section>
 
 <section id="history" class="page">
@@ -405,6 +408,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,serverTimestamp,runTransaction,Timestamp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-functions.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyD_USMInWCKzDEIUk9SSfmEfZWjPqP3KFg",
@@ -419,6 +423,8 @@ measurementId:"G-5VGMJDD5RN"
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+const functions=getFunctions(app,"asia-south1");
+const takeVipTaskCallable=httpsCallable(functions,"takeVipTask");
 const $=id=>document.getElementById(id);
 let mode="login",profile=null,selectedPlan="";
 const plans=[500,1000,2000,3000,4000,5000];
@@ -619,8 +625,7 @@ function hasActivePlan(userProfile){
 }
 function canBuyExactPlan(price){
   const balance=Number(profile?.balance||0);
-  return !!auth.currentUser && !hasActivePlan(profile) &&
-    Number.isFinite(balance) && Math.abs(balance-price)<0.001;
+  return !!auth.currentUser && Number.isFinite(balance) && balance>=price;
 }
 
 async function renderPlans(){
@@ -677,15 +682,14 @@ async function purchasePlan(price){
 const index=plans.indexOf(price);
 if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
 if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
-if(hasActivePlan(profile)){alert("আপনার "+(profile.activePlan||"আগের")+" VIP এখনো চালু আছে। মেয়াদ শেষ হলে নতুন VIP নিতে পারবেন।");return;}
 const currentBalance=Number(profile?.balance||0);
-if(!Number.isFinite(currentBalance)||Math.abs(currentBalance-price)>=0.001){
-  alert("এই VIP কিনতে Wallet-এ ঠিক "+money(price)+" থাকতে হবে। আপনার বর্তমান Wallet: "+money(currentBalance)+".");
+if(!Number.isFinite(currentBalance)||currentBalance<price){
+  alert("এই VIP কিনতে Wallet-এ কমপক্ষে "+money(price)+" থাকতে হবে। আপনার বর্তমান Wallet: "+money(currentBalance)+".");
   return;
 }
 const planName="VIP "+(index+1);
 try{
-  // Spark plan: submit a request. Admin approves it and performs the protected balance update.
+  // VIP request is reviewed by Admin. Admin approval creates a separate 30-day membership.
   const existing=await getDocs(query(collection(db,"vipRequests"),where("uid","==",auth.currentUser.uid),where("status","==","pending")));
   if(!existing.empty)throw Error("আপনার একটি VIP অনুরোধ Pending আছে। Admin অনুমোদন না দেওয়া পর্যন্ত অপেক্ষা করুন।");
   await addDoc(collection(db,"vipRequests"),{
@@ -743,7 +747,59 @@ host.appendChild(d);
 }catch(e){host.textContent="লোড করা যায়নি: "+e.message;}
 }
 
+function dhakaDayKey(){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function vipClaimDocId(membershipId,dayKey,taskNumber){return membershipId+"__"+dayKey+"__"+taskNumber;}
+async function loadVipTasks(){
+  const host=$("vipTaskList");host.textContent="VIP Task লোড হচ্ছে...";
+  if(!auth.currentUser){host.textContent="আগে Login করুন।";return;}
+  try{
+    const snap=await getDocs(query(collection(db,"vipMemberships"),where("uid","==",auth.currentUser.uid)));
+    host.replaceChildren();
+    if(snap.empty){host.textContent="আপনার কোনো VIP চালু নেই। VIP Plan কিনে Admin অনুমোদনের পর এখানে Task পাবেন।";return;}
+    const today=dhakaDayKey(),now=Date.now();let visible=0;
+    const allClaims=await getDocs(query(collection(db,"vipTaskClaims"),where("uid","==",auth.currentUser.uid)));
+    const todaysClaims=new Set(allClaims.docs.filter(x=>x.data().dayKey===today).map(x=>x.id));
+    for(const membershipDoc of snap.docs){
+      const m=membershipDoc.data(),expiry=m.expiresAt?.toMillis?m.expiresAt.toMillis():0;
+      const card=document.createElement("div");card.className="card";
+      const heading=document.createElement("h3");heading.textContent=m.planName||"VIP Membership";card.appendChild(heading);
+      const meta=document.createElement("p");meta.className="muted";
+      meta.textContent="দৈনিক Task: "+Number(m.dailyTasks||0)+"টি · প্রতি Task: "+money(m.taskRate)+" · মেয়াদ: "+(expiry?new Date(expiry).toLocaleDateString("bn-BD"):"—");card.appendChild(meta);
+      if(!expiry||expiry<=now){const expired=document.createElement("p");expired.className="msg";expired.textContent="এই VIP-এর ৩০ দিনের মেয়াদ শেষ হয়েছে।";card.appendChild(expired);host.appendChild(card);continue;}
+      visible++;
+      for(let n=1;n<=Number(m.dailyTasks||0);n++){
+        const row=document.createElement("div");row.className="item";
+        const top=document.createElement("div");top.className="row";
+        const title=document.createElement("b");title.textContent="Task "+n;
+        const reward=document.createElement("b");reward.textContent=money(m.taskRate);
+        top.append(title,reward);row.appendChild(top);
+        const claimId=vipClaimDocId(membershipDoc.id,today,n);
+        const alreadyTaken=todaysClaims.has(claimId);
+        const btn=document.createElement("button");btn.className=alreadyTaken?"secondary":"primary";btn.textContent=alreadyTaken?"আজ নেওয়া হয়েছে":"Take Task";btn.disabled=alreadyTaken;
+        btn.onclick=async()=>{
+          btn.disabled=true;btn.textContent="প্রসেস হচ্ছে...";
+          try{
+            const result=await takeVipTaskCallable({membershipId:membershipDoc.id,taskNumber:n});
+            alert("সফল! "+money(result.data.reward)+" আপনার Wallet-এ যোগ হয়েছে।");
+            await refreshProfile();await loadVipTasks();
+          }catch(e){
+            console.error(e);alert(e.message||"Task নেওয়া যায়নি।");
+            btn.disabled=false;btn.textContent="Take Task";
+            if(String(e.message||"").toLowerCase().includes("already")){await loadVipTasks();}
+          }
+        };
+        row.appendChild(btn);card.appendChild(row);
+      }
+      host.appendChild(card);
+    }
+    if(!visible && snap.size===0)host.textContent="আপনার কোনো VIP চালু নেই।";
+  }catch(e){host.textContent="VIP Task লোড করা যায়নি: "+e.message;}
+}
+
 async function loadTasks(){
+await loadVipTasks();
 const host=$("taskList");host.textContent="লোড হচ্ছে...";
 try{
 const s=await getDocs(collection(db,"tasks"));host.replaceChildren();
@@ -790,27 +846,34 @@ async function approveVipRequest(id,approve){
     if(approve){
       const index=Number(v.planIndex)-1;
       if(index<0||index>=plans.length||plans[index]!==Number(v.amount))throw Error("VIP অনুরোধের মূল্য সঠিক নয়।");
-      const userData=us.data(),balance=Number(userData.balance||0);
-      if(Math.abs(balance-Number(v.amount))>=0.001)throw Error("সদস্যের Wallet-এ প্যাকেজের সমান ব্যালেন্স নেই।");
-      if(activePlanExpiryMillis(userData)>Date.now())throw Error("সদস্যের আগের VIP এখনো চালু আছে।");
-      const purchaseRef=doc(db,"purchases",v.uid+"_VIP"+v.planIndex);
-      const old=await tx.get(purchaseRef);
+      const details=planDetails[index],userData=us.data(),balance=Number(userData.balance||0);
+      if(!Number.isFinite(balance)||balance<Number(v.amount))throw Error("সদস্যের Wallet-এ পর্যাপ্ত ব্যালেন্স নেই।");
+      const expiresAt=Timestamp.fromMillis(Date.now()+30*24*60*60*1000);
+      const membershipRef=doc(collection(db,"vipMemberships"));
+      const purchaseRef=doc(collection(db,"purchases"));
       const referrerUid=userData.referredBy||null;
       const commissionAmount=Math.round(Number(v.amount)*0.20*100)/100;
       const commissionRef=doc(db,"referralCommissions",id);
       const commissionSnap=await tx.get(commissionRef);
       let referrerRef=null,referrerSnap=null;
       if(referrerUid){referrerRef=doc(db,"users",referrerUid);referrerSnap=await tx.get(referrerRef);}
-      if(old.exists()){
-        const oldData=old.data();
-        let expiry=0;
-        if(oldData.expiresAt&&typeof oldData.expiresAt.toMillis==="function")expiry=oldData.expiresAt.toMillis();
-        else if(oldData.createdAt&&typeof oldData.createdAt.toMillis==="function")expiry=oldData.createdAt.toMillis()+30*24*60*60*1000;
-        if(expiry>Date.now())throw Error("এই VIP-এর আগের ৩০ দিনের মেয়াদ এখনো শেষ হয়নি।");
-      }
-      const expiresAt=Timestamp.fromMillis(Date.now()+30*24*60*60*1000);
-      tx.update(u,{balance:0,activePlan:v.planName,planPrice:Number(v.amount),planPurchasedAt:serverTimestamp(),planExpiresAt:expiresAt});
-      tx.set(purchaseRef,{uid:v.uid,email:v.email||"",planName:v.planName,amount:Number(v.amount),status:"completed",createdAt:serverTimestamp(),expiresAt});
+      tx.update(u,{
+        balance:Math.round((balance-Number(v.amount))*100)/100,
+        activePlan:v.planName,
+        planPrice:Number(v.amount),
+        planPurchasedAt:serverTimestamp(),
+        planExpiresAt:expiresAt
+      });
+      tx.set(membershipRef,{
+        uid:v.uid,email:v.email||"",planName:v.planName,planIndex:index+1,
+        amount:Number(v.amount),dailyTasks:details.dailyTasks,taskRate:details.taskRate,
+        status:"active",createdAt:serverTimestamp(),expiresAt
+      });
+      tx.set(purchaseRef,{
+        uid:v.uid,email:v.email||"",membershipId:membershipRef.id,
+        planName:v.planName,amount:Number(v.amount),status:"completed",
+        createdAt:serverTimestamp(),expiresAt
+      });
       if(referrerUid && referrerSnap?.exists() && !commissionSnap.exists()) {
         const referrerBalance=Number(referrerSnap.data().balance||0);
         tx.update(referrerRef,{balance:referrerBalance+commissionAmount});
@@ -951,12 +1014,12 @@ $("withdrawAmount").value="";$("withdrawNumber").value="";
 async function loadHistory(){
 const host=$("historyList");host.textContent="লোড হচ্ছে...";
 try{
-const names=["deposits","claims","withdrawals"],all=[];
+const names=["deposits","claims","withdrawals","vipTaskClaims"],all=[];
 for(const c of names){
 const s=await getDocs(query(collection(db,c),where("uid","==",auth.currentUser.uid)));
 s.forEach(x=>{
 const v=x.data();
-all.push({type:c,status:v.status,amount:v.amount??v.rewardApproved??0,txn:v.txnId||v.taskTitle||v.number||""});
+all.push({type:c,status:v.status||"completed",amount:v.amount??v.reward??v.rewardApproved??0,txn:v.txnId||v.taskTitle||v.planName||v.taskNumber||""});
 });
 }
 host.replaceChildren();
