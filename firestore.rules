@@ -1,0 +1,149 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function validDepositAmount() {
+      return request.resource.data.amount is number
+        && request.resource.data.amount >= 10
+        && request.resource.data.amount <= 50000;
+    }
+
+    function validWithdrawAmount() {
+      return request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 50000;
+    }
+
+    match /users/{userId} {
+      allow create: if isOwner(userId)
+        && request.resource.data.role == "user"
+        && request.resource.data.balance == 0;
+      allow read: if isOwner(userId) || isAdmin();
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /referralCodes/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(["uid"])
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /referralLinks/{referredUid} {
+      allow create: if isOwner(referredUid)
+        && request.resource.data.referredUid == request.auth.uid
+        && request.resource.data.referrerUid is string
+        && request.resource.data.referrerUid != request.auth.uid
+        && request.resource.data.status == "pending"
+        && exists(/databases/$(database)/documents/referralCodes/$(request.resource.data.referralCode))
+        && get(/databases/$(database)/documents/referralCodes/$(request.resource.data.referralCode)).data.uid == request.resource.data.referrerUid;
+      allow read: if isSignedIn()
+        && (resource.data.referrerUid == request.auth.uid
+        || resource.data.referredUid == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    match /deposits/{depositId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending"
+        && validDepositAmount();
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /claims/{claimId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending";
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    match /vipMemberships/{membershipId} {
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    match /vipTaskClaims/{claimId} {
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /withdrawals/{withdrawalId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending"
+        && validWithdrawAmount();
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    match /vipRequests/{requestId} {
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /purchases/{purchaseId} {
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /referralCommissions/{commissionId} {
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /support/{supportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "open";
+      allow read: if isSignedIn()
+        && (isAdmin() || resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
