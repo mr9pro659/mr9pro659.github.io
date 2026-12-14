@@ -1,0 +1,13 @@
+{
+  "name": "mr9pro-functions",
+  "description": "MR9PRO VIP Task Functions",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.1"
+  },
+  "private": true
+}
