@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -154,249 +153,339 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 /* Referral Network page */
 .ref-topbar{display:flex;align-items:center;justify-content:center;position:relative;background:#fff;margin:-15px -15px 18px;padding:18px 12px;font-size:22px;font-weight:900}
 .ref-back{position:absolute;left:15px;width:48px;height:48px;border:0;border-radius:16px;background:#fff1f1;color:#df3438;font-size:28px}
-.ref-hero{border-radius:30px;padding:30px 24px;color:#fff;background:linear-gradient(120deg,#ff4a50,#e31322);box-shadow:0 14px 30px #e51b2930;margin-bottom:22px;position:relative;overflow:hidden}
+.ref-hero{border-radius:30px;padding:30px 24px;color:#fff;background:linear-gradient(120deg,#ff4a50,#e31322);box-shadow:0 14px 30px #e51b2930;margin-bottom:22px;position:relative;overflow:hidden} 
 .ref-hero h2{font-size:29px;line-height:1.18;margin:0 0 12px;color:#fff}.ref-hero p{font-size:16px;line-height:1.6;margin:0 0 18px;color:#fff}.ref-commission{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff66;background:#ffffff22;border-radius:30px;padding:10px 16px;font-weight:900}
 .ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}.ref-stat{background:#fff;border-radius:26px;padding:22px 10px;text-align:center;box-shadow:0 6px 20px #1720330b}.ref-stat .ico{font-size:26px;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#e6faf4;color:#13a77c}.ref-stat.pending .ico{background:#fff7e5;color:#e5a11a}.ref-stat strong{display:block;font-size:34px;margin:8px 0 2px}.ref-stat span{font-size:13px;font-weight:900;color:#7b8088}
-.ref-card{background:#fff;border-radius:28px;padding:22px 18px;margin:0 0 22px;box-shadow:0 6px 22px #1720330b}.ref-card h3{font-size:22px;margin:0 0 18px}.ref-steps{padding:0;margin:0 0 22px;list-style:none}.ref-steps li{position:relative;padding:0 0 0 38px;margin:0 0 18px;line-height:1.65;font-size:16px}.ref-steps li:before{content:'•';position:absolute;left:0;top:-2px;color:#e51d2b;font-size:30px;font-weight:900}.ref-label{display:block;font-size:14px;font-weight:900;color:#777f89;margin:18px 0 9px}.ref-copyrow{display:flex;align-items:center;gap:8px;background:#f8f9fb;border:2px dashed #e5e7eb;border-radius:19px;padding:10px 9px 10px 16px;min-width:0}.ref-copyrow strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.ref-copyrow button{border:0;border-radius:16px;background:#e51d2b;color:#fff;font-weight:900;padding:13px 20px;min-width:105px}.ref-share{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.ref-share a{height:58px;border-radius:18px;display:grid;place-items:center;color:white;text-decoration:none;font-size:23px;font-weight:900}.ref-share a:nth-child(1){background:#1877f2}.ref-share a:nth-child(2){background:#08a9e8}.ref-share a:nth-child(3){background:#20c96b}.ref-share a:nth-child(4){background:#8655e8}.ref-share a:nth-child(5){background:#f04c59}.ref-network-head{display:flex;justify-content:space-between;align-items:center;margin:25px 5px 14px;font-size:22px;font-weight:900}.ref-network-count{color:#d91f2b;background:#fff0f0;border-radius:20px;padding:7px 13px;font-size:16px}.ref-member{background:#fff;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #1720330a;display:flex;justify-content:space-between;gap:10px;align-items:center}.ref-empty{text-align:center;color:#858b94;padding:55px 10px 65px;font-size:17px}.ref-empty .emptyico{font-size:66px;color:#e6e9ed;display:block;margin-bottom:12px}
-
-</style>
-</head>
-<body>
-
-<section id="auth">
-<div class="card">
-  <div class="auth-brand">
-    <div class="logo">MR</div>
-    <div><small>DIGITAL PLATFORM</small><strong>MR9PRO</strong></div>
-  </div>
-  <div class="auth-welcome">
-    <strong id="authWelcomeTitle">Welcome Back!</strong>
-    <p id="authWelcomeText">আপনার MR9PRO অ্যাকাউন্টে নিরাপদে প্রবেশ করুন।</p>
-  </div>
-  <div class="auth-switch">
-    <button type="button" id="loginTab" class="active">Login</button>
-    <button type="button" id="registerTab">Register</button>
-  </div>
-  <h2 id="authHeading">Login</h2>
-  <p class="muted" id="authIntro">আপনার অ্যাকাউন্টে প্রবেশ করতে তথ্য দিন।</p>
-  <div id="nameWrap" class="auth-field hidden">
-    <label for="name">সম্পূর্ণ নাম</label>
-    <input id="name" autocomplete="name" placeholder="আপনার সম্পূর্ণ নাম লিখুন">
-  </div>
-  <div class="auth-field">
-    <label for="email">Email Address</label>
-    <input id="email" type="email" autocomplete="email" placeholder="আপনার Email লিখুন">
-  </div>
-  <div class="auth-field">
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড">
-  </div>
-  <div id="referralWrap" class="auth-field hidden">
-    <label for="referralCode">Referral Code <span style="font-weight:400;color:#929baa">(ঐচ্ছিক)</span></label>
-    <input id="referralCode" type="text" autocomplete="off" placeholder="রেফার কোড থাকলে লিখুন">
-    <div class="auth-hint">কোনো রেফার কোড না থাকলে খালি রাখুন।</div>
-  </div>
-  <button class="primary full" id="authButton">Login</button>
-  <button class="secondary full" id="switchAuth">নতুন অ্যাকাউন্ট তৈরি করুন</button>
-  <div id="authMessage" class="msg"></div>
-  <div class="auth-foot">© 2026 MR9PRO · Digital Platform</div>
-</div>
-</section>
-
-<div id="app" class="hidden">
-<header>
-<div class="brand">
-<div class="logo">MR</div>
-<div><small>MR9PRO MEMBER</small><strong id="hello">Member</strong></div>
-</div>
-<button class="secondary" id="logout">Logout</button>
-</header>
-
-<main>
-<section id="home" class="page active">
-<div class="hero">
-<strong>Welcome to MR9PRO</strong>
-<p>কাজ সম্পন্ন করুন, নিয়ম মেনে পুরস্কার অর্জন করুন।</p>
-</div>
-<div class="wallet">
-<small>WALLET BALANCE</small>
-<div class="amount" id="balance">৳ 0.00</div>
-<div class="row">
-<button class="secondary" data-go="deposit">＋ Deposit</button>
-<button class="secondary" data-go="withdraw">Withdraw</button>
-</div>
-</div>
-<h2>Main Services</h2>
-<div class="grid">
-<button class="tile" data-go="plans"><span>♛</span>VIP Plans</button>
-<button class="tile" data-go="work"><span>▣</span>Work & Claim</button>
-<button class="tile" data-go="history"><span>◷</span>History</button>
-<button class="tile" data-go="profile"><span>⚙</span>Profile</button>
-<button class="tile" data-go="deposit"><span>⇧</span>Deposit</button>
-<button class="tile" data-go="support"><span>☏</span>Support</button>
-</div>
-</section>
-
-<section id="plans" class="page">
-<h2>VIP Membership Plans</h2>
-<p class="muted">প্যাকেজের মূল্য সদস্যপদ/সুবিধার ফি। প্যাকেজ কিনলে নির্দিষ্ট লাভ বা টাকা ফেরতের নিশ্চয়তা নেই।</p>
-<div id="plansList"></div>
-</section>
-
-<section id="deposit" class="page">
-<h2>Deposit Request</h2>
-<div class="card">
-<p class="muted">শুধু Nagad Send Money করুন। Admin যাচাই করে অনুমোদন করলে Wallet-এ জমা দেখাবে।</p>
-<div class="item">
-<div class="row"><b>Nagad</b><b>01980371630</b></div>
-<button class="secondary" id="copyNumber">নম্বর কপি করুন</button>
-</div>
-<label>টাকার পরিমাণ (৳)</label>
-<input id="depositAmount" type="number" min="10" max="50000" placeholder="যেমন ৫০০">
-<label>Transaction ID</label>
-<input id="depositTxn" maxlength="80" placeholder="Nagad Transaction ID">
-<button class="primary full" id="sendDeposit">Deposit Request জমা দিন</button>
-<div id="depositMsg" class="msg"></div>
-</div>
-<div class="card"><h3>আমার Deposit</h3><div id="myDeposits" class="muted">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="work" class="page">
-<h2>VIP Daily Tasks</h2>
-<p class="muted">প্রতিটি চালু VIP-এর দৈনিক নির্ধারিত Task বাংলাদেশ সময় রাত ১২টা থেকে পাওয়া যাবে। Take Task চাপলে পুরস্কার সঙ্গে সঙ্গে Wallet-এ যোগ হবে। প্রতিটি Task দিনে একবারই নেওয়া যাবে।</p>
-<div id="vipTaskList"></div>
-<div class="card"><h3>Other Available Work & Claim</h3>
-<p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে। প্রতিদিন ৳১০০ বা অন্য কোনো নির্দিষ্ট আয়ের নিশ্চয়তা নেই।</p>
-<div id="taskList"></div></div>
-</section>
-
-<section id="history" class="page">
-<h2>History</h2>
-<div class="card"><div id="historyList" class="muted">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="withdraw" class="page">
-<h2>Withdraw Request</h2>
-<div class="card">
-<p class="muted">শুধু Wallet-এ থাকা অনুমোদিত ব্যালেন্স থেকে অনুরোধ করুন। Admin যাচাই করবেন।</p>
-<label>পরিমাণ (৳)</label>
-<input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
-<label>পেমেন্ট নম্বর</label>
-<input id="withdrawNumber" placeholder="আপনার Nagad নম্বর">
-<button class="primary full" id="sendWithdraw">Withdraw Request</button>
-<div id="withdrawMsg" class="msg"></div>
-</div>
-</section>
-
-<section id="profile" class="page">
-<div class="profile-topbar">
-  <button class="profile-back" type="button" data-go="home" aria-label="Back">‹</button>
-  ACCOUNT
-</div>
-<div class="profile-hero">
-  <div class="profile-cover"></div>
-  <div class="profile-avatar" id="profileAvatar">MR</div>
-  <h3 id="profileDisplayName">Member</h3>
-  <div class="profile-subtitle" id="profileDisplayEmail">-</div>
-</div>
-<div class="profile-stats">
-  <div class="profile-stat" style="--stat-color:#16a77d"><strong id="profileIncome">৳0</strong><span>INCOME</span></div>
-  <div class="profile-stat" style="--stat-color:#e3a21b"><strong id="profileDeposits">৳0</strong><span>DEPOSIT</span></div>
-  <div class="profile-stat" style="--stat-color:#1769b5"><strong id="profileRefers">0</strong><span>REFERS</span></div>
-  <div class="profile-stat" style="--stat-color:#df3438"><strong id="profilePaid">৳0</strong><span>PAID</span></div>
-</div>
-
-<div class="profile-section-label">FINANCE &amp; ACTIVITY</div>
-<div class="profile-menu">
-  <button class="profile-menu-row" type="button" data-go="plans"><span class="profile-menu-icon">♛</span><span>Membership Plans</span><span class="arrow">›</span></button>
-  <button class="profile-menu-row" type="button" data-go="history"><span class="profile-menu-icon blue">▤</span><span>Transaction History</span><span class="arrow">›</span></button>
-  <button class="profile-menu-row" type="button" data-go="history"><span class="profile-menu-icon gold">◔</span><span>Earnings Analysis</span><span class="arrow">›</span></button>
-</div>
-
-<div class="profile-section-label">PREFERENCES &amp; SUPPORT</div>
-<div class="profile-menu">
-  <button class="profile-menu-row" type="button" id="profileAccountInfo"><span class="profile-menu-icon dark">⚙</span><span>Account Settings</span><span class="arrow">›</span></button>
-  <button class="profile-menu-row" type="button" data-go="referral"><span class="profile-menu-icon blue">👥</span><span>Invite Friends</span><span class="arrow">›</span></button>
-  <button class="profile-menu-row" type="button" data-go="support"><span class="profile-menu-icon blue">☏</span><span>Customer Support</span><span class="arrow">›</span></button>
-  <button class="profile-menu-row" type="button" data-go="support"><span class="profile-menu-icon">⌘</span><span>Developer Contact</span><span class="arrow">›</span></button>
-</div>
-
-<div class="profile-section-label">OTHERS</div>
-<div class="profile-menu">
-  <a class="profile-menu-row" href="https://drive.google.com/uc?export=download&amp;id=1aHCKU8ap9mMJtPXuaISbqLZWo2L4pc-n" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="profile-menu-icon blue">▶</span><span>Install Our APK</span><span class="arrow">›</span></a>
-</div>
-<button id="adminOpen" class="primary profile-admin hidden">Admin Panel খুলুন</button>
-<button class="profile-signout" id="logout2" type="button"><span>⏻</span>Secure Sign Out</button>
-<div class="hidden">
-  <span id="profileName">-</span><span id="profileEmail">-</span><span id="profileId">-</span><span id="profilePlan">-</span>
-</div>
-</section>
-
-
-<section id="referral" class="page">
-  <div class="ref-topbar"><button class="ref-back" type="button" data-go="profile" aria-label="Back">‹</button>Referral Network</div>
-  <div class="ref-hero"><h2>Invite Friends &amp;<br>Earn Cash Rewards</h2><p>আপনার বন্ধুদের আমন্ত্রণ জানান এবং প্রতিটি সফল VIP কেনাকাটায় কমিশন জিতে নিন।</p><div class="ref-commission">⚡ 20% Instant Commission</div></div>
-  <div class="ref-stats"><div class="ref-stat"><div class="ico">♧</div><strong id="validRefers">0</strong><span>VALID REFERS</span></div><div class="ref-stat pending"><div class="ico">⌛</div><strong id="pendingRefers">0</strong><span>PENDING INVITES</span></div></div>
-  <div class="ref-card"><h3>🎁 কীভাবে কাজ করে?</h3><ul class="ref-steps"><li>আপনার রেফার লিংক কপি করে বন্ধুদের সাথে শেয়ার করুন।</li><li>বন্ধু আপনার লিংক ব্যবহার করে অ্যাকাউন্ট খুললে তিনি আপনার নেটওয়ার্কে যুক্ত হবেন।</li><li>বন্ধু VIP প্যাকেজ কিনলে এবং Admin অনুমোদন করলে আপনি প্যাকেজ মূল্যের <b style="color:#d91f2b">20% কমিশন</b> পাবেন।</li><li>বন্ধু VIP নবায়ন করলেও প্রতিবার অনুমোদিত কেনাকাটায় কমিশন পাবেন। শুধু ডিপোজিটে কমিশন নেই।</li></ul>
-    <span class="ref-label">YOUR REFERRAL CODE</span><div class="ref-copyrow"><strong id="myReferralCode">লোড হচ্ছে...</strong><button type="button" id="copyReferralCode">Copy</button></div>
-    <span class="ref-label">YOUR REFERRAL LINK</span><div class="ref-copyrow"><strong id="myReferralLink">লোড হচ্ছে...</strong><button type="button" id="copyReferralLink">Copy</button></div>
-    <div class="ref-share"><a id="shareFacebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">f</a><a id="shareMessenger" href="#" target="_blank" rel="noopener" aria-label="Messenger">➤</a><a id="shareWhatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a><a id="shareSms" href="#" aria-label="SMS">SMS</a><a id="shareEmail" href="#" aria-label="Email">✉</a></div>
-  </div>
-  <div class="ref-network-head">My Network <span class="ref-network-count">👥 <span id="networkCount">0</span></span></div>
-  <div id="myReferralNetwork"><div class="ref-empty"><span class="emptyico">♙＋</span>No referrals found yet.</div></div>
-</section>
-
-<section id="support" class="page">
-<h2>Support</h2>
-<div class="card">
-<label>আপনার সমস্যা</label>
-<textarea id="supportText" rows="4" placeholder="সমস্যা লিখুন"></textarea>
-<button class="primary full" id="sendSupport">Submit</button>
-<div id="supportMsg" class="msg"></div>
-</div>
-</section>
-
-<section id="admin" class="page">
-<h2>Admin Dashboard</h2>
-<div class="card">
-<h3>নতুন কাজ প্রকাশ</h3>
-<label>কাজের নাম</label>
-<input id="taskTitle" placeholder="কাজের নাম">
-<label>বিবরণ</label>
-<textarea id="taskDescription" rows="3" placeholder="কাজের নিয়ম"></textarea>
-<label>পুরস্কার (৳)</label>
-<input id="taskReward" type="number" min="0" max="5000" placeholder="যাচাইকৃত কাজের পুরস্কার">
-<button class="primary full" id="publishTask">Publish Task</button>
-<div id="taskAdminMsg" class="msg"></div>
-</div>
-<div class="card"><h3>VIP Purchase Requests</h3><div id="adminVipRequests">লোড হচ্ছে...</div></div>
-<div class="card"><h3>Pending Deposits</h3><div id="adminDeposits">লোড হচ্ছে...</div></div>
-<div class="card"><h3>Pending Work Claims</h3><div id="adminClaims">লোড হচ্ছে...</div></div>
-<div class="card"><h3>Withdraw Requests</h3><div id="adminWithdrawals">লোড হচ্ছে...</div></div>
-</section>
-</main>
-
-<nav class="bottom">
-<button class="nav active" data-go="home"><span>⌂</span>HOME</button>
-<button class="nav" data-go="work"><span>▣</span>WORK</button>
-<button class="nav" data-go="deposit"><span>▰</span>WALLET</button>
-<button class="nav" data-go="profile"><span>●</span>PROFILE</button>
-</nav>
-</div>
-
-
-<div id="vipModalBackdrop" class="vip-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
-  <div class="vip-modal">
-    <div class="vip-modal-head">
-      <h3 id="vipModalTitle">VIP Plan Details</h3>
-      <button type="button" class="vip-modal-close" id="vipModalClose" aria-label="Close">×</button>
+.ref-card{background:#fff;border-radius:28px;padding:22px 18px;margin:0 0 22px;box-shadow:0 6px 22px #1720330b}.ref-card h3{font-size:22px;margin:0 0 18px}.ref-steps{padding:0;margin:0 0 22px;list-style:none}.ref-steps li{position:relative;padding:0 0 0 38px;margin:0 0 18px;line-height:1.65;font-size:16px}.ref-steps li:before{content:'•';position:absolute;left:0;top:-2px;color:#e51d2b;font-size:30px;font-weight:900}.ref-label{display:block;font-size:14px;font-weight:900;color:#777f89;margin:18px 0 9px}.ref-copyrow{display:flex;align-items:center;gap:8px;background:#f8f9fb;border:2px dashed #e5e7eb;border-radius:19px;padding:10px 9px 10px 16px;min-width:0}.ref-copyrow strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.ref-copyrow button{border:0;border-radius:16px;background:#e51d2b;color:#fff;font-weight:900;padding:13px 20px;min-width:105px}.ref-share{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.ref-share a{height:58px;border-radius:18px;display:grid;place-items:center;color:white;text-decoration:none;font-size:23px;font-weight:900}.ref-share a:nth-child(1){background:#1877f2}.ref-share a:nth-child(2){background:#08a9e8}.ref-share a:nth-child(3){background:#20c96b}.ref-share a:nth-child(4){background:#8655e8}.ref-share a:nth-child(5){background:#f04c59}.ref-network-head{display:flex;justify-content:space-between;align-items:center;margin:25px 5px 14px;font-size:22px;font-weight:900}.ref-network-count{color:#d91f2b;background:#fff0f0;border-radius:20px;padding:7px 13px;font-size:16px}.ref-member{background:#fff;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #1720330a;display:flex;justify-content:space-between;gap:10px;align-items:center}.ref-empty{text-align:center;color:#858b94;padding:55px 10px 65px;font-size:17px}.ref-empty .emptyico{font-size:66px;color:#e6e9ed;display:block;margin-bottom:12px}      <div class="vip-estimate"><span>💰 Est. Total Income</span><strong id="vipEstimate">৳০</strong></div>
     </div>
-    <div class="vip-detail-grid">
-      <div class="vip-detail-box"><span class="vip-detail-icon">▣</span><span class="vip-detail-label">VALIDITY</span><strong class="vip-detail-value" id="vipValidity">৩০ দিন</strong></div>
-      <div class="vip-detail-box"><span class="vip-detail-icon">☷</span><span class="vip-detail-label">DAILY TASKS</span><strong class="vip-detail-value" id="vipTasks">প্রকাশিত কাজ</strong></div>
-      <div class="vip-detail-box"><span class="vip-detail-icon">◉</span><span class="vip-detail-label">PER TASK RATE</span><strong class="vip-detail-value" id="vipRate">Admin নির্ধারিত</strong></div>
-      <div class="vip-detail-box"><span class="vip-detail-icon">🎁</span><span class="vip-detail-label">INSTANT CASHBACK</span><strong class="vip-detail-value">৳ ০</strong></div>
-    </div>
+    <button type="button" class="vip-buy-btn" id="vipModalBuy">🛒 PURCHASE PLAN NOW</button>
+    <div id="vipModalMessage" class="msg"></div>
+  </div>
+</div>
+
+<footer>© 2026 MR9PRO | Digital Platform</footer>
+
+<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  serverTimestamp,
+  runTransaction,
+  increment,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "mr9pro-c1631.firebaseapp.com",
+  projectId: "mr9pro-c1631",
+  storageBucket: "mr9pro-c1631.firebasestorage.app",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let currentProfile = null;
+let isAdmin = false;
+let activeVipPrice = 0;
+let userUnsubscribe = null;
+
+const API_BASE = "YOUR_CLOUDFLARE_WORKER_URL";
+
+function showMessage(id, message) {
+  const el = $(id);
+  if (el) el.textContent = message || "";
+}
+
+function money(value) {
+  return "৳" + Number(value || 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function goPage(page) {
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.toggle("active", el.id === page);
+  });
+  document.querySelectorAll(".nav").forEach(el => {
+    el.classList.toggle("active", el.dataset.go === page);
+  });
+  if (page === "plans") loadPlans();
+  if (page === "work") loadVipTasks();
+  if (page === "history") loadHistory();
+  if (page === "deposit") loadMyDeposits();
+  if (page === "admin" && isAdmin) loadAdminData();
+  if (page === "referral") loadReferralData();
+}
+
+document.addEventListener("click", event => {
+  const btn = event.target.closest("[data-go]");
+  if (!btn) return;
+  const page = btn.dataset.go;
+  if (page) goPage(page);
+});
+
+function setAuthMode(mode) {
+  const register = mode === "register";
+  $("loginTab").classList.toggle("active", !register);
+  $("registerTab").classList.toggle("active", register);
+  $("nameWrap").classList.toggle("hidden", !register);
+  $("referralWrap").classList.toggle("hidden", !register);
+  $("authHeading").textContent = register ? "Register" : "Login";
+  $("authButton").textContent = register ? "Register" : "Login";
+  $("switchAuth").textContent = register ? "আগে থেকেই অ্যাকাউন্ট আছে? Login" : "নতুন অ্যাকাউন্ট তৈরি করুন";
+  $("authWelcomeTitle").textContent = register ? "Create Account!" : "Welcome Back!";
+  $("authWelcomeText").textContent = register ? "MR9PRO-তে নতুন অ্যাকাউন্ট তৈরি করুন।" : "আপনার MR9PRO অ্যাকাউন্টে নিরাপদে প্রবেশ করুন।";
+  $("authIntro").textContent = register ? "নতুন অ্যাকাউন্ট তৈরি করতে তথ্য দিন।" : "আপনার অ্যাকাউন্টে প্রবেশ করতে তথ্য দিন।";
+  $("password").autocomplete = register ? "new-password" : "current-password";
+  showMessage("authMessage", "");
+}
+
+$("loginTab").onclick = () => setAuthMode("login");
+$("registerTab").onclick = () => setAuthMode("register");
+$("switchAuth").onclick = () => setAuthMode($("nameWrap").classList.contains("hidden") ? "register" : "login");
+
+function getReferralFromUrl() {
+  const params = new URLSearchParams(location.search);
+  return params.get("ref") || params.get("referral") || "";
+}
+if (getReferralFromUrl()) {
+  $("referralCode").value = getReferralFromUrl();
+  setAuthMode("register");
+}
+
+$("authButton").onclick = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const name = $("name").value.trim();
+  const referralCode = $("referralCode").value.trim().toUpperCase();
+  const register = !$("nameWrap").classList.contains("hidden");
+
+  if (!email || !password || (register && !name)) {
+    showMessage("authMessage", "সব তথ্য সঠিকভাবে পূরণ করুন।");
+    return;
+  }
+  if (password.length < 6) {
+    showMessage("authMessage", "Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    return;
+  }
+
+  $("authButton").disabled = true;
+  showMessage("authMessage", "অপেক্ষা করুন...");
+
+  try {
+    if (register) {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      const uid = credential.user.uid;
+      let referredBy = null;
+
+      if (referralCode) {
+        const refQuery = query(collection(db, "users"), where("referralCode", "==", referralCode));
+        const refSnap = await getDocs(refQuery);
+        if (!refSnap.empty && refSnap.docs[0].id !== uid) {
+          referredBy = refSnap.docs[0].id;
+        }
+      }
+
+      const ownCode = "MR" + uid.slice(0, 7).toUpperCase();
+      await setDoc(doc(db, "users", uid), {
+        uid,
+        name,
+        email,
+        role: "user",
+        balance: 0,
+        testPoints: 0,
+        activePlan: "Starter",
+        referralCode: ownCode,
+        referredBy,
+        createdAt: serverTimestamp()
+      });
+
+      showMessage("authMessage", "অ্যাকাউন্ট তৈরি হয়েছে।");
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      showMessage("authMessage", "Login সফল হয়েছে।");
+    }
+  } catch (error) {
+    showMessage("authMessage", error.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+  } finally {
+    $("authButton").disabled = false;
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    currentProfile = null;
+    isAdmin = false;
+    $("app").classList.add("hidden");
+    $("auth").classList.remove("hidden");
+    return;
+  }
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const snap = await getDoc(userRef);
+    if (!snap.exists()) {
+      await signOut(auth);
+      return;
+    }
+
+    currentProfile = snap.data();
+    isAdmin = currentProfile.role === "admin";
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    $("hello").textContent = currentProfile.name || "Member";
+    $("balance").textContent = money(currentProfile.balance);
+    $("profileDisplayName").textContent = currentProfile.name || "Member";
+    $("profileDisplayEmail").textContent = currentProfile.email || user.email || "-";
+    $("profileAvatar").textContent = (currentProfile.name || "MR").slice(0, 2).toUpperCase();
+    $("profileName").textContent = currentProfile.name || "-";
+    $("profileEmail").textContent = currentProfile.email || "-";
+    $("profileId").textContent = user.uid;
+    $("profilePlan").textContent = currentProfile.activePlan || "Starter";
+    $("adminOpen").classList.toggle("hidden", !isAdmin);
+
+    if (userUnsubscribe) userUnsubscribe();
+    userUnsubscribe = onSnapshot(userRef, updated => {
+      if (!updated.exists()) return;
+      currentProfile = updated.data();
+      $("balance").textContent = money(currentProfile.balance);
+      $("hello").textContent = currentProfile.name || "Member";
+    });
+
+    goPage("home");
+  } catch (error) {
+    console.error(error);
+    alert("অ্যাকাউন্ট লোড করা যায়নি: " + error.message);
+  }
+});
+
+$("logout").onclick = () => signOut(auth);
+$("logout2").onclick = () => signOut(auth);
+$("adminOpen").onclick = () => {
+  if (isAdmin) goPage("admin");
+};
+
+async function apiRequest(path, body = {}) {
+  if (!currentUser) throw new Error("আগে Login করুন।");
+  const token = await currentUser.getIdToken();
+  const response = await fetch(API_BASE + path, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || "API request failed");
+  }
+  return data;
+}
+
+const vipPrices = [500, 1000, 2000, 3000, 4000, 5000];
+
+async function loadPlans() {
+  const host = $("plansList");
+  host.innerHTML = '<p class="muted">লোড হচ্ছে...</p>';
+  try {
+    const result = await apiRequest("/api/vip/plans");
+    const plans = result.plans || [];
+    host.innerHTML = "";
+
+    if (!plans.length) {
+      host.innerHTML = '<p class="muted">কোনো VIP Plan পাওয়া যায়নি।</p>';
+      return;
+    }
+
+    plans.forEach(plan => {
+      const price = Number(plan.price || 0);
+      const card = document.createElement("div");
+      card.className = "vip-card";
+      card.innerHTML = `
+        <div class="vip-banner">
+          <div><h3>VIP MEMBERSHIP</h3><p>PREMIUM MEMBER PLAN</p></div>
+          <div class="vip-emblem">♛</div>
+        </div>
+        <div class="vip-card-body">
+          <div class="vip-card-title">
+            <h3>VIP ${vipPrices.indexOf(price) + 1}</h3>
+            <div class="vip-price">${money(price)}</div>
+          </div>
+          <div class="vip-actions">
+            <button class="vip-detail-btn" type="button">Plan Details</button>
+            <button class="vip-buy-btn" type="button">Buy Now</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".vip-detail-btn").onclick = () => showVipDetails(plan);
+      card.querySelector(".vip-buy-btn").onclick = () => purchaseVip(price);
+      host.appendChild(card);
+    });
+  } catch (error) {
+    host.innerHTML = '<p class="msg">' + safeText(error.message) + '</p>';
+  }
+}
+
+function showVipDetails(plan) {
+  activeVipPrice = Number(plan.price || 0);
+  $("vipModalTitle").textContent = "VIP " + (vipPrices.indexOf(activeVipPrice) + 1) + " Plan Details";
+  $("vipValidity").textContent = "৩০ দিন";
+  $("vipTasks").textContent = (plan.dailyTasks || 0) + " টি";
+  $("vipRate").textContent = money(plan.taskRate || 0);
+  $("vipEstimate").textContent = money((plan.dailyTasks || 0) * (plan.taskRate || 0) * 30);
+  $("vipModalBuy").dataset.price = String(activeVipPrice);
+  $("vipModalBuy").disabled = false;
+  $("vipModalBackdrop").classList.add("open");
+}
+
+$("vipModalClose").onclick = () => $("vipModalBackdrop").classList.remove("open");
+$("vipModalBackdrop").onclick = event => {
+  if (event.target === $("vipModalBackdrop")) {
+    $("vipModalBackdrop").classList.remove("open");
+  }
+};
+
+$("vipModalBuy").onclick = async () => {
+  const price = Number($("vipModalBuy").dataset.price || 0);
+  if (!price) return;
+  await purchaseVip(price);
+};    </div>
     <div class="vip-estimate"><span>💰 Est. Total Income</span><strong id="vipEstimate">৳০</strong></div>
     <button type="button" class="vip-buy-btn" id="vipModalBuy">🛒 PURCHASE PLAN NOW</button>
   </div>
@@ -408,7 +497,6 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,collection,addDoc,getDocs,query,where,serverTimestamp,runTransaction,Timestamp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-functions.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyD_USMInWCKzDEIUk9SSfmEfZWjPqP3KFg",
@@ -423,8 +511,15 @@ measurementId:"G-5VGMJDD5RN"
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const functions=getFunctions(app,"asia-south1");
-const takeVipTaskCallable=httpsCallable(functions,"takeVipTask");
+const VIP_API="https://mr9pro-vip-api.mominislam1630.workers.dev";
+async function vipApi(path,method="GET",body){
+  if(!auth.currentUser) throw new Error("আগে Login করুন।");
+  const token=await auth.currentUser.getIdToken(true);
+  const response=await fetch(VIP_API+path,{method,headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.success===false) throw new Error(data.error||"VIP API request ব্যর্থ হয়েছে।");
+  return data;
+}
 const $=id=>document.getElementById(id);
 let mode="login",profile=null,selectedPlan="";
 const plans=[500,1000,2000,3000,4000,5000];
@@ -666,12 +761,11 @@ if(index<0)return;
 const name="VIP "+(index+1),details=planDetails[index];
 $("vipModalTitle").textContent="MR9PRO "+name+" Details";
 $("vipValidity").textContent="৩০ দিন";
-$("vipTasks").textContent=details.dailyTasks+"টি বিজ্ঞাপন";
-$("vipRate").textContent=formatTaka(details.taskRate)+" টাকা";
+$("vipTasks").textContent=details.dailyTasks+"টি Task";
+$("vipRate").textContent=formatTaka(details.taskRate)+" Test Points";
 $("vipEstimate").textContent=formatTaka(planIncome(index));
 $("vipModalBuy").dataset.price=String(price);
-$("vipModalBuy").disabled=false;
-$("vipModalBackdrop").classList.add("open");
+$("vipModalBuy").disabled=false;$("vipModalBackdrop").classList.add("open");
 document.body.style.overflow="hidden";
 }
 function closeVipDetails(){
@@ -679,35 +773,25 @@ $("vipModalBackdrop").classList.remove("open");
 document.body.style.overflow="";
 }
 async function purchasePlan(price){
-const index=plans.indexOf(price);
-if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
-if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
-const currentBalance=Number(profile?.balance||0);
-if(!Number.isFinite(currentBalance)||currentBalance<price){
-  alert("এই VIP কিনতে Wallet-এ কমপক্ষে "+money(price)+" থাকতে হবে। আপনার বর্তমান Wallet: "+money(currentBalance)+".");
-  return;
-}
-const planName="VIP "+(index+1);
-try{
-  // VIP request is reviewed by Admin. Admin approval creates a separate 30-day membership.
-  const existing=await getDocs(query(collection(db,"vipRequests"),where("uid","==",auth.currentUser.uid),where("status","==","pending")));
-  if(!existing.empty)throw Error("আপনার একটি VIP অনুরোধ Pending আছে। Admin অনুমোদন না দেওয়া পর্যন্ত অপেক্ষা করুন।");
-  await addDoc(collection(db,"vipRequests"),{
-    uid:auth.currentUser.uid,
-    email:auth.currentUser.email||"",
-    planName,
-    planIndex:index+1,
-    amount:price,
-    status:"pending",
-    createdAt:serverTimestamp()
-  });
-  closeVipDetails();
-  alert(planName+" কেনার অনুরোধ জমা হয়েছে। Admin অনুমোদন করলে Wallet থেকে ঠিক "+money(price)+" কেটে VIP চালু হবে।");
-  showPage("plans");
-}catch(e){
-  console.error("VIP request failed:",e);
-  alert("VIP অনুরোধ জমা হয়নি: "+(e.message||"আবার চেষ্টা করুন।"));
-}
+  const index=plans.indexOf(price);
+  if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
+  if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
+  const points=Number(profile?.testPoints||0);
+  if(!Number.isFinite(points)||points<price){
+    alert("পর্যাপ্ত Test Points নেই। প্রয়োজন: "+money(price)+" · আপনার Points: "+money(points));
+    return;
+  }
+  try{
+    $("vipModalBuy").disabled=true;
+    const requestId=(crypto.randomUUID?crypto.randomUUID():("req_"+Date.now()+"_"+Math.random().toString(36).slice(2)));
+    const result=await vipApi("/vip/purchase","POST",{planIndex:index+1,requestId});
+    closeVipDetails();
+    await refreshProfile();
+    await loadVipTasks();
+    alert(result.alreadyPurchased?"এই VIP আগে থেকেই চালু আছে।":("সফল! "+result.planName+" চালু হয়েছে। অবশিষ্ট Test Points: "+money(result.testPoints)));
+    showPage("work");
+  }catch(e){alert("VIP কেনা যায়নি: "+e.message);}
+  finally{$("vipModalBuy").disabled=false;}
 }
 
 $("vipModalClose").onclick=closeVipDetails;
@@ -716,7 +800,7 @@ $("vipModalBuy").onclick=()=>purchasePlan(Number($("vipModalBuy").dataset.price|
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVipDetails();});
 
 $("copyNumber").onclick=async()=>{
-try{await navigator.clipboard.writeText("01980371630");alert("Nagad নম্বর কপি হয়েছে。");}
+try{await navigator.clipboard.writeText("01980371630");alert("Nagad নম্বর কপি হয়েছে।");}
 catch{alert("নম্বর: 01980371630");}
 };
 
@@ -755,46 +839,40 @@ async function loadVipTasks(){
   const host=$("vipTaskList");host.textContent="VIP Task লোড হচ্ছে...";
   if(!auth.currentUser){host.textContent="আগে Login করুন।";return;}
   try{
-    const snap=await getDocs(query(collection(db,"vipMemberships"),where("uid","==",auth.currentUser.uid)));
+    const data=await vipApi("/vip/memberships","GET");
     host.replaceChildren();
-    if(snap.empty){host.textContent="আপনার কোনো VIP চালু নেই। VIP Plan কিনে Admin অনুমোদনের পর এখানে Task পাবেন।";return;}
-    const today=dhakaDayKey(),now=Date.now();let visible=0;
-    const allClaims=await getDocs(query(collection(db,"vipTaskClaims"),where("uid","==",auth.currentUser.uid)));
-    const todaysClaims=new Set(allClaims.docs.filter(x=>x.data().dayKey===today).map(x=>x.id));
-    for(const membershipDoc of snap.docs){
-      const m=membershipDoc.data(),expiry=m.expiresAt?.toMillis?m.expiresAt.toMillis():0;
+    const memberships=data.memberships||[],claims=data.claims||[],now=Number(data.serverTime||Date.now());
+    const active=memberships.filter(m=>m.status==="active"&&Number(m.expires_at)>now);
+    if(!active.length){host.textContent="আপনার কোনো চালু VIP নেই। পর্যাপ্ত Test Points দিয়ে VIP Plan কিনুন।";return;}
+    for(const m of active){
       const card=document.createElement("div");card.className="card";
-      const heading=document.createElement("h3");heading.textContent=m.planName||"VIP Membership";card.appendChild(heading);
+      const heading=document.createElement("h3");heading.textContent="VIP "+Number(m.plan_index);card.appendChild(heading);
       const meta=document.createElement("p");meta.className="muted";
-      meta.textContent="দৈনিক Task: "+Number(m.dailyTasks||0)+"টি · প্রতি Task: "+money(m.taskRate)+" · মেয়াদ: "+(expiry?new Date(expiry).toLocaleDateString("bn-BD"):"—");card.appendChild(meta);
-      if(!expiry||expiry<=now){const expired=document.createElement("p");expired.className="msg";expired.textContent="এই VIP-এর ৩০ দিনের মেয়াদ শেষ হয়েছে।";card.appendChild(expired);host.appendChild(card);continue;}
-      visible++;
-      for(let n=1;n<=Number(m.dailyTasks||0);n++){
+      meta.textContent="দৈনিক Task: "+Number(m.daily_tasks)+"টি · প্রতি Task: "+money(m.task_rate)+" · মেয়াদ শেষ: "+new Date(Number(m.expires_at)).toLocaleDateString("bn-BD");
+      card.appendChild(meta);
+      for(let n=1;n<=Number(m.daily_tasks);n++){
         const row=document.createElement("div");row.className="item";
         const top=document.createElement("div");top.className="row";
         const title=document.createElement("b");title.textContent="Task "+n;
-        const reward=document.createElement("b");reward.textContent=money(m.taskRate);
+        const reward=document.createElement("b");reward.textContent=money(m.task_rate);
         top.append(title,reward);row.appendChild(top);
-        const claimId=vipClaimDocId(membershipDoc.id,today,n);
-        const alreadyTaken=todaysClaims.has(claimId);
-        const btn=document.createElement("button");btn.className=alreadyTaken?"secondary":"primary";btn.textContent=alreadyTaken?"আজ নেওয়া হয়েছে":"Take Task";btn.disabled=alreadyTaken;
+        const claim=claims.find(c=>c.membership_id===m.id&&Number(c.task_number)===n);
+        const last=Number(claim?.last_claimed_at||0),remaining=Math.max(0,86400000-(now-last));
+        const btn=document.createElement("button");btn.className=remaining>0?"secondary":"primary";
+        btn.textContent=remaining>0?("আবার পাওয়া যাবে "+Math.ceil(remaining/3600000)+" ঘণ্টা পর"):"Claim Task";
+        btn.disabled=remaining>0;
         btn.onclick=async()=>{
           btn.disabled=true;btn.textContent="প্রসেস হচ্ছে...";
           try{
-            const result=await takeVipTaskCallable({membershipId:membershipDoc.id,taskNumber:n});
-            alert("সফল! "+money(result.data.reward)+" আপনার Wallet-এ যোগ হয়েছে।");
+            const result=await vipApi("/vip/claim","POST",{membershipId:m.id,taskNumber:n});
+            alert("সফল! "+money(result.reward)+" Test Points যোগ হয়েছে।");
             await refreshProfile();await loadVipTasks();
-          }catch(e){
-            console.error(e);alert(e.message||"Task নেওয়া যায়নি।");
-            btn.disabled=false;btn.textContent="Take Task";
-            if(String(e.message||"").toLowerCase().includes("already")){await loadVipTasks();}
-          }
+          }catch(e){alert(e.message);await loadVipTasks();}
         };
         row.appendChild(btn);card.appendChild(row);
       }
       host.appendChild(card);
     }
-    if(!visible && snap.size===0)host.textContent="আপনার কোনো VIP চালু নেই।";
   }catch(e){host.textContent="VIP Task লোড করা যায়নি: "+e.message;}
 }
 
@@ -832,57 +910,22 @@ await loadTasks();
 }catch(e){message("taskAdminMsg","সমস্যা: "+e.message);}
 };
 
+$("addTestPoints").onclick=async()=>{
+  try{
+    await adminOnly();
+    const uid=$("pointsUserUid").value.trim(),amount=Number($("pointsAmount").value);
+    if(!uid||!Number.isSafeInteger(amount)||amount<=0)throw Error("সঠিক সদস্য UID ও Points লিখুন।");
+    const ref=doc(db,"users",uid),snap=await getDoc(ref);
+    if(!snap.exists())throw Error("এই UID-এর সদস্য পাওয়া যায়নি।");
+    const current=Number(snap.data().testPoints||0);
+    await setDoc(ref,{testPoints:current+amount},{merge:true});
+    message("pointsAdminMsg","সফলভাবে "+money(amount)+" Test Points যোগ হয়েছে।");
+    $("pointsAmount").value="";
+  }catch(e){message("pointsAdminMsg","সমস্যা: "+e.message);}
+};
+
 async function adminOnly(){if(profile?.role!=="admin")throw Error("Admin অনুমতি নেই।");}
 
-
-async function approveVipRequest(id,approve){
-  await adminOnly();
-  const ref=doc(db,"vipRequests",id);
-  await runTransaction(db,async tx=>{
-    const req=await tx.get(ref);
-    if(!req.exists()||req.data().status!=="pending")throw Error("VIP অনুরোধটি আর Pending নেই।");
-    const v=req.data(),u=doc(db,"users",v.uid),us=await tx.get(u);
-    if(!us.exists())throw Error("সদস্য পাওয়া যায়নি।");
-    if(approve){
-      const index=Number(v.planIndex)-1;
-      if(index<0||index>=plans.length||plans[index]!==Number(v.amount))throw Error("VIP অনুরোধের মূল্য সঠিক নয়।");
-      const details=planDetails[index],userData=us.data(),balance=Number(userData.balance||0);
-      if(!Number.isFinite(balance)||balance<Number(v.amount))throw Error("সদস্যের Wallet-এ পর্যাপ্ত ব্যালেন্স নেই।");
-      const expiresAt=Timestamp.fromMillis(Date.now()+30*24*60*60*1000);
-      const membershipRef=doc(collection(db,"vipMemberships"));
-      const purchaseRef=doc(collection(db,"purchases"));
-      const referrerUid=userData.referredBy||null;
-      const commissionAmount=Math.round(Number(v.amount)*0.20*100)/100;
-      const commissionRef=doc(db,"referralCommissions",id);
-      const commissionSnap=await tx.get(commissionRef);
-      let referrerRef=null,referrerSnap=null;
-      if(referrerUid){referrerRef=doc(db,"users",referrerUid);referrerSnap=await tx.get(referrerRef);}
-      tx.update(u,{
-        balance:Math.round((balance-Number(v.amount))*100)/100,
-        activePlan:v.planName,
-        planPrice:Number(v.amount),
-        planPurchasedAt:serverTimestamp(),
-        planExpiresAt:expiresAt
-      });
-      tx.set(membershipRef,{
-        uid:v.uid,email:v.email||"",planName:v.planName,planIndex:index+1,
-        amount:Number(v.amount),dailyTasks:details.dailyTasks,taskRate:details.taskRate,
-        status:"active",createdAt:serverTimestamp(),expiresAt
-      });
-      tx.set(purchaseRef,{
-        uid:v.uid,email:v.email||"",membershipId:membershipRef.id,
-        planName:v.planName,amount:Number(v.amount),status:"completed",
-        createdAt:serverTimestamp(),expiresAt
-      });
-      if(referrerUid && referrerSnap?.exists() && !commissionSnap.exists()) {
-        const referrerBalance=Number(referrerSnap.data().balance||0);
-        tx.update(referrerRef,{balance:referrerBalance+commissionAmount});
-        tx.set(commissionRef,{referrerUid,referredUid:v.uid,vipRequestId:id,planName:v.planName,purchaseAmount:Number(v.amount),commissionRate:20,commissionAmount,status:"credited",createdAt:serverTimestamp()});
-      }
-    }
-    tx.update(ref,{status:approve?"approved":"rejected",reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
-  });
-}
 
 async function approveDeposit(id,approve){
   await adminOnly();
@@ -922,7 +965,7 @@ async function approveDeposit(id,approve){
     });
   });
   }
-  
+
 
 async function approveClaim(id,approve){
 await adminOnly();
@@ -947,7 +990,7 @@ tx.update(u,{balance:Number(us.data().balance||0)+reward});
 
 async function loadAdmin(){
 try{await adminOnly();}catch(e){$("adminDeposits").textContent=e.message;return;}
-const specs=[["vipRequests","adminVipRequests","amount","approveVipRequest"],["deposits","adminDeposits","amount","approveDeposit"],["claims","adminClaims","rewardApproved","approveClaim"],["withdrawals","adminWithdrawals","amount","reviewWithdraw"]];
+const specs=[["deposits","adminDeposits","amount","approveDeposit"],["claims","adminClaims","rewardApproved","approveClaim"],["withdrawals","adminWithdrawals","amount","reviewWithdraw"]];
 for(const [coll,hostId,field,fn] of specs){
 const host=$(hostId);host.textContent="লোড হচ্ছে...";
 try{
@@ -1044,7 +1087,7 @@ $("supportText").value="";
 
 $("adminOpen").onclick=()=>showPage("admin");
 $("profileAccountInfo").onclick=()=>{
-  alert("নাম: "+($("profileName").textContent||"-")+"\\nEmail: "+($("profileEmail").textContent||"-")+"\\nMember ID: "+($("profileId").textContent||"-")+"\\nMembership: "+($("profilePlan").textContent||"-"));
+  alert("নাম: "+$("profileName").textContent+"\nEmail: "+$("profileEmail").textContent+"\nMember ID: "+$("profileId").textContent+"\nMembership: "+$("profilePlan").textContent);
 };
 $("logout").onclick=$("logout2").onclick=()=>signOut(auth);
 </script>
