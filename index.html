@@ -263,7 +263,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 
 <section id="work" class="page">
 <h2>VIP Daily Tasks</h2>
-<p class="muted">প্রতিটি চালু VIP-এর Task পাওয়া যাবে। একটি Task Claim করার পর একই Task আবার Claim করতে ২৪ ঘণ্টা অপেক্ষা করতে হবে। পুরস্কার Test Points-এ যোগ হবে।</p>
+<p class="muted">প্রতিটি চালু VIP-এর দৈনিক Task বাংলাদেশ সময় রাত ১২টা থেকে পাওয়া যাবে। Take Task চাপলে পুরস্কার সঙ্গে সঙ্গে Wallet Balance-এ যোগ হবে। প্রতিটি Task দিনে একবারই নেওয়া যাবে; না নিলে পরের দিনে জমা থাকবে না।</p>
 <div id="vipTaskList"></div>
 <div class="card"><h3>Other Available Work & Claim</h3>
 <p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে। প্রতিদিন ৳১০০ বা অন্য কোনো নির্দিষ্ট আয়ের নিশ্চয়তা নেই।</p>
@@ -677,7 +677,7 @@ const name="VIP "+(index+1),details=planDetails[index];
 $("vipModalTitle").textContent="MR9PRO "+name+" Details";
 $("vipValidity").textContent="৩০ দিন";
 $("vipTasks").textContent=details.dailyTasks+"টি Task";
-$("vipRate").textContent=formatTaka(details.taskRate)+" Test Points";
+$("vipRate").textContent=formatTaka(details.taskRate)+" প্রতি Task";
 $("vipEstimate").textContent=formatTaka(planIncome(index));
 $("vipModalBuy").dataset.price=String(price);
 $("vipModalBuy").disabled=false;
@@ -692,9 +692,10 @@ async function purchasePlan(price){
   const index=plans.indexOf(price);
   if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
   if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
-  const points=Number(profile?.testPoints||0);
-  if(!Number.isFinite(points)||points<price){
-    alert("পর্যাপ্ত Test Points নেই। প্রয়োজন: "+money(price)+" · আপনার Points: "+money(points));
+  await refreshProfile();
+  const balance=Number(profile?.balance||0);
+  if(!Number.isFinite(balance)||balance<price){
+    alert("পর্যাপ্ত Wallet Balance নেই। প্রয়োজন: "+money(price)+" · আপনার Balance: "+money(balance));
     return;
   }
   try{
@@ -704,7 +705,7 @@ async function purchasePlan(price){
     closeVipDetails();
     await refreshProfile();
     await loadVipTasks();
-    alert(result.alreadyPurchased?"এই VIP আগে থেকেই চালু আছে।":("সফল! "+result.planName+" চালু হয়েছে। অবশিষ্ট Test Points: "+money(result.testPoints)));
+    alert(result.alreadyPurchased?"এই VIP আগে থেকেই চালু আছে।":("সফল! "+(result.planName||("VIP "+(index+1)))+" চালু হয়েছে। অবশিষ্ট Wallet Balance: "+money(profile?.balance||0)));
     showPage("work");
   }catch(e){alert("VIP কেনা যায়নি: "+e.message);}
   finally{$("vipModalBuy").disabled=false;}
@@ -750,6 +751,11 @@ host.appendChild(d);
 function dhakaDayKey(){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 }
+function dhakaDayStartMillis(now=Date.now()){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(now));
+  const get=type=>Number(parts.find(p=>p.type===type)?.value||0);
+  return Date.UTC(get("year"),get("month")-1,get("day"))-6*60*60*1000;
+}
 function vipClaimDocId(membershipId,dayKey,taskNumber){return membershipId+"__"+dayKey+"__"+taskNumber;}
 async function loadVipTasks(){
   const host=$("vipTaskList");host.textContent="VIP Task লোড হচ্ছে...";
@@ -759,7 +765,7 @@ async function loadVipTasks(){
     host.replaceChildren();
     const memberships=data.memberships||[],claims=data.claims||[],now=Number(data.serverTime||Date.now());
     const active=memberships.filter(m=>m.status==="active"&&Number(m.expires_at)>now);
-    if(!active.length){host.textContent="আপনার কোনো চালু VIP নেই। পর্যাপ্ত Test Points দিয়ে VIP Plan কিনুন।";return;}
+    if(!active.length){host.textContent="আপনার কোনো চালু VIP নেই। পর্যাপ্ত Wallet Balance দিয়ে VIP Plan কিনুন।";return;}
     for(const m of active){
       const card=document.createElement("div");card.className="card";
       const heading=document.createElement("h3");heading.textContent="VIP "+Number(m.plan_index);card.appendChild(heading);
@@ -773,7 +779,8 @@ async function loadVipTasks(){
         const reward=document.createElement("b");reward.textContent=money(m.task_rate);
         top.append(title,reward);row.appendChild(top);
         const claim=claims.find(c=>c.membership_id===m.id&&Number(c.task_number)===n);
-        const last=Number(claim?.last_claimed_at||0),remaining=Math.max(0,86400000-(now-last));
+        const last=Number(claim?.last_claimed_at||0),todayStart=dhakaDayStartMillis(now);
+        const remaining=last>=todayStart?Math.max(0,todayStart+86400000-now):0;
         const btn=document.createElement("button");btn.className=remaining>0?"secondary":"primary";
         btn.textContent=remaining>0?("আবার পাওয়া যাবে "+Math.ceil(remaining/3600000)+" ঘণ্টা পর"):"Claim Task";
         btn.disabled=remaining>0;
@@ -781,7 +788,7 @@ async function loadVipTasks(){
           btn.disabled=true;btn.textContent="প্রসেস হচ্ছে...";
           try{
             const result=await vipApi("/vip/claim","POST",{membershipId:m.id,taskNumber:n});
-            alert("সফল! "+money(result.reward)+" Test Points যোগ হয়েছে।");
+            alert("সফল! "+money(result.reward)+" আপনার Wallet Balance-এ যোগ হয়েছে।");
             await refreshProfile();await loadVipTasks();
           }catch(e){alert(e.message);await loadVipTasks();}
         };
