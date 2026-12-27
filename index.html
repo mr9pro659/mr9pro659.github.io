@@ -78,6 +78,9 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 .vip-actions button{min-height:58px;border-radius:17px;font-size:16px;font-weight:900}
 .vip-detail-btn{border:1px solid #e0e3e8;background:#f5f6f8;color:#202b3b}
 .vip-buy-btn{border:0;background:#e73538;color:#fff;box-shadow:0 8px 18px #df343833}
+/* Keep BUY NOW solid red even when temporarily disabled during VIP status checks. */
+.vip-buy-btn:disabled{opacity:1!important;filter:none!important;background:#e73538!important;color:#fff!important;box-shadow:0 8px 18px #df343833!important}
+.vip-buy-btn.vip-active-btn:disabled{background:#10b981!important;color:#fff!important;opacity:1!important;cursor:not-allowed!important}
 .vip-modal-backdrop{position:fixed;inset:0;background:#10182799;backdrop-filter:blur(5px);z-index:20;display:none;align-items:flex-end}
 .vip-modal-backdrop.open{display:flex}
 .vip-modal{width:100%;max-width:720px;margin:auto auto 0;background:#fff;border-radius:30px 30px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -10px 40px #0002}
@@ -255,13 +258,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 <input id="depositAmount" type="number" min="10" max="50000" placeholder="যেমন ৫০০">
 <label>Transaction ID</label>
 <input id="depositTxn" maxlength="80" placeholder="Nagad Transaction ID">
-<button class="primary full" id="sendDeposit">Deposit Request জমা দিন</button>
-<div id="depositMsg" class="msg"></div>
-</div>
-<div class="card"><h3>আমার Deposit</h3><div id="myDeposits" class="muted">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="work" class="page">
+<button class="primary full" id="sendDeposit">Deposit Req<section id="work" class="page">
 <h2>VIP Daily Tasks</h2>
 <p class="muted">প্রতিটি চালু VIP-এর দৈনিক Task বাংলাদেশ সময় রাত ১২টা থেকে পাওয়া যাবে। Take Task চাপলে পুরস্কার সঙ্গে সঙ্গে Wallet Balance-এ যোগ হবে। প্রতিটি Task দিনে একবারই নেওয়া যাবে; না নিলে পরের দিনে জমা থাকবে না।</p>
 <div id="vipTaskList"></div>
@@ -639,37 +636,72 @@ function canBuyExactPlan(price){
 }
 
 async function renderPlans(){
-if(auth.currentUser) await refreshProfile();
-const host=$("plansList");host.replaceChildren();
-plans.forEach((price,index)=>{
-const planName="VIP "+(index+1);
-const d=document.createElement("article");d.className="vip-card";
-const theme=[
-"linear-gradient(115deg,#292b34,#77716f 60%,#ad8b7b)",
-"linear-gradient(115deg,#18232a,#65717a 58%,#aeb8bf)",
-"linear-gradient(115deg,#171717,#64502a 60%,#d0a94e)",
-"linear-gradient(115deg,#202034,#625c85 60%,#b7a7d8)",
-"linear-gradient(115deg,#25232b,#76545c 60%,#c99b9f)",
-"linear-gradient(115deg,#162c2b,#3d8373 60%,#b0d0b9)"
-][index%6];
-d.innerHTML=`
-<div class="vip-banner" style="background:${theme}">
-  <div><h3>MR9PRO ${esc(planName)}</h3><p>MEMBERSHIP PLAN</p><p>PRICE: ${money(price)}</p></div>
-  <div class="vip-emblem" aria-hidden="true">♛</div>
-</div>
-<div class="vip-card-body">
-  <div class="vip-card-title"><h3>MR9PRO ${esc(planName)}</h3><span class="vip-price">${money(price)}</span></div>
-  <div class="vip-actions">
-    <button type="button" class="vip-detail-btn" data-detail="${price}">☷ বিস্তারিত</button>
-    <button type="button" class="vip-buy-btn" data-buy="${price}">ϟ BUY NOW</button>
-  </div>
-</div>`;
-host.appendChild(d);
-});
-host.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openVipDetails(Number(b.dataset.detail)));
-host.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>purchasePlan(Number(b.dataset.buy)));
-}
+  if(auth.currentUser) await refreshProfile();
+  const host=$("plansList");
+  host.replaceChildren();
 
+  // Worker membership data is the source of truth for already-purchased plans.
+  let activePlanIndexes=new Set();
+  let membershipCheckFailed=false;
+  if(auth.currentUser){
+    try{
+      const data=await vipApi("/vip/memberships","GET");
+      const now=Number(data.serverTime||Date.now());
+      (data.memberships||[]).forEach(m=>{
+        if(m.status==="active" && Number(m.expires_at)>now){
+          const n=Number(m.plan_index);
+          if(Number.isInteger(n) && n>=1 && n<=plans.length) activePlanIndexes.add(n);
+        }
+      });
+    }catch(e){
+      membershipCheckFailed=true;
+      const warning=document.createElement("p");
+      warning.className="muted";
+      warning.textContent="VIP-এর বর্তমান অবস্থা যাচাই করা যাচ্ছে না। নিরাপত্তার জন্য Buy সাময়িকভাবে বন্ধ রাখা হয়েছে। আবার চেষ্টা করুন।";
+      host.appendChild(warning);
+    }
+  }
+
+  plans.forEach((price,index)=>{
+    const planNumber=index+1;
+    const planName="VIP "+planNumber;
+    const alreadyActive=activePlanIndexes.has(planNumber);
+    const d=document.createElement("article");d.className="vip-card";
+    const theme=[
+      "linear-gradient(115deg,#292b34,#77716f 60%,#ad8b7b)",
+      "linear-gradient(115deg,#18232a,#65717a 58%,#aeb8bf)",
+      "linear-gradient(115deg,#171717,#64502a 60%,#d0a94e)",
+      "linear-gradient(115deg,#202034,#625c85 60%,#b7a7d8)",
+      "linear-gradient(115deg,#25232b,#76545c 60%,#c99b9f)",
+      "linear-gradient(115deg,#162c2b,#3d8373 60%,#b0d0b9)"
+    ][index%6];
+    const purchaseButton=alreadyActive
+      ? `<button type="button" class="vip-buy-btn vip-active-btn" disabled aria-label="Current Plan Active" style="background:#10b981;opacity:1;cursor:not-allowed">✓ Current Plan Active</button>`
+      : `<button type="button" class="vip-buy-btn" data-buy="${price}" ${membershipCheckFailed?"disabled":""}>ϟ BUY NOW</button>`;
+    d.innerHTML=`
+      <div class="vip-banner" style="background:${theme}">
+        <div><h3>MR9PRO ${esc(planName)}</h3><p>MEMBERSHIP PLAN</p><p>PRICE: ${money(price)}</p></div>
+        <div class="vip-emblem" aria-hidden="true">♛</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-card-title"><h3>MR9PRO ${esc(planName)}</h3><span class="vip-price">${money(price)}</span></div>
+        <div class="vip-actions">
+          <button type="button" class="vip-detail-btn" data-detail="${price}">☷ বিস্তারিত</button>
+          ${purchaseButton}
+        </div>
+      </div>`;
+    host.appendChild(d);
+  });
+  host.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{
+    const price=Number(b.dataset.detail);
+    if(activePlanIndexes.has(plans.indexOf(price)+1)){
+      alert("এই VIP Plan ইতিমধ্যে আপনার অ্যাকাউন্টে চালু আছে।");
+      return;
+    }
+    openVipDetails(price);
+  });
+  host.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>purchasePlan(Number(b.dataset.buy)));
+}
 function openVipDetails(price){
 const index=plans.indexOf(price);
 if(index<0)return;
@@ -693,6 +725,19 @@ async function purchasePlan(price){
   if(index<0){alert("সঠিক VIP Plan নির্বাচন করুন।");return;}
   if(!auth.currentUser){alert("VIP কিনতে আগে Login করুন।");return;}
   await refreshProfile();
+  // Re-check on every purchase attempt; the Worker must enforce this rule too.
+  const currentMemberships=await vipApi("/vip/memberships","GET");
+  const serverNow=Number(currentMemberships.serverTime||Date.now());
+  const alreadyActive=(currentMemberships.memberships||[]).some(m=>
+    Number(m.plan_index)===index+1 &&
+    m.status==="active" &&
+    Number(m.expires_at)>serverNow
+  );
+  if(alreadyActive){
+    alert("এই VIP ইতিমধ্যে চালু আছে। একই VIP আবার কেনা যাবে না।");
+    await renderPlans();
+    return;
+  }
   const balance=Number(profile?.balance||0);
   if(!Number.isFinite(balance)||balance<price){
     alert("পর্যাপ্ত Wallet Balance নেই। প্রয়োজন: "+money(price)+" · আপনার Balance: "+money(balance));
