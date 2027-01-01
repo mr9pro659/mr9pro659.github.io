@@ -337,7 +337,7 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
   <div class="ref-topbar"><button class="ref-back" type="button" data-go="profile" aria-label="Back">‹</button>Referral Network</div>
   <div class="ref-hero"><h2>Invite Friends &amp;<br>Earn Cash Rewards</h2><p>আপনার বন্ধুদের আমন্ত্রণ জানান এবং প্রতিটি সফল VIP কেনাকাটায় কমিশন জিতে নিন।</p><div class="ref-commission">⚡ 20% Instant Commission</div></div>
   <div class="ref-stats"><div class="ref-stat"><div class="ico">♧</div><strong id="validRefers">0</strong><span>VALID REFERS</span></div><div class="ref-stat pending"><div class="ico">⌛</div><strong id="pendingRefers">0</strong><span>PENDING INVITES</span></div></div>
-  <div class="ref-card"><h3>🎁 কীভাবে কাজ করে?</h3><ul class="ref-steps"><li>আপনার রেফার লিংক কপি করে বন্ধুদের সাথে শেয়ার করুন।</li><li>বন্ধু আপনার লিংক ব্যবহার করে অ্যাকাউন্ট খুললে তিনি আপনার নেটওয়ার্কে যুক্ত হবেন।</li><li>বন্ধু VIP প্যাকেজ কিনলে এবং Admin অনুমোদন করলে আপনি প্যাকেজ মূল্যের <b style="color:#d91f2b">20% কমিশন</b> পাবেন।</li><li>বন্ধু VIP নবায়ন করলেও প্রতিবার অনুমোদিত কেনাকাটায় কমিশন পাবেন। শুধু ডিপোজিটে কমিশন নেই।</li></ul>
+  <div class="ref-card"><h3>🎁 কীভাবে কাজ করে?</h3><ul class="ref-steps"><li>আপনার রেফার লিংক কপি করে বন্ধুদের সাথে শেয়ার করুন।</li><li>বন্ধু আপনার লিংক ব্যবহার করে অ্যাকাউন্ট খুললে তিনি আপনার নেটওয়ার্কে যুক্ত হবেন।</li><li>বন্ধুর VIP কেনাকাটা সফলভাবে সম্পন্ন হলে আপনি প্যাকেজ মূল্যের <b style="color:#d91f2b">20% কমিশন</b> স্বয়ংক্রিয়ভাবে পাবেন।</li><li>বন্ধু পরবর্তীতে প্রতিবার নতুন VIP প্যাকেজ কিনলেও কমিশন পাবেন। শুধু Deposit-এ কমিশন নেই।</li></ul>
     <span class="ref-label">YOUR REFERRAL CODE</span><div class="ref-copyrow"><strong id="myReferralCode">লোড হচ্ছে...</strong><button type="button" id="copyReferralCode">Copy</button></div>
     <span class="ref-label">YOUR REFERRAL LINK</span><div class="ref-copyrow"><strong id="myReferralLink">লোড হচ্ছে...</strong><button type="button" id="copyReferralLink">Copy</button></div>
     <div class="ref-share"><a id="shareFacebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">f</a><a id="shareMessenger" href="#" target="_blank" rel="noopener" aria-label="Messenger">➤</a><a id="shareWhatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a><a id="shareSms" href="#" aria-label="SMS">SMS</a><a id="shareEmail" href="#" aria-label="Email">✉</a></div>
@@ -436,7 +436,7 @@ async function vipApi(path,method="GET",body){
   return data;
 }
 const $=id=>document.getElementById(id);
-let mode="login",profile=null,selectedPlan="";
+let mode="login",profile=null,selectedPlan="",registrationSetupInProgress=false;
 const plans=[500,1000,2000,3000,4000,5000];
 // VIP plan values supplied by the site owner.
 const planDetails=[
@@ -499,28 +499,49 @@ try{
 message("authMessage","অপেক্ষা করুন...");
 if(!email||!password)throw Error("Email ও Password লিখুন।");
 if(mode==="register"){
+registrationSetupInProgress=true;
 const name=$("name").value.trim();
 if(!name)throw Error("আপনার নাম লিখুন।");
 if(password.length<6)throw Error("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
 const enteredReferral=$("referralCode").value.trim().toUpperCase();
+// Create the account first: Firestore rules require an authenticated user
+// before referralCodes/{code} can be read.
+const c=await createUserWithEmailAndPassword(auth,email,password);
 let referredBy=null;
 if(enteredReferral){
-  // Referral codes are stored separately so members do not need permission
-  // to read other members' private user documents.
-  const refSnap=await getDoc(doc(db,"referralCodes",enteredReferral));
-  if(!refSnap.exists())throw Error("Referral Code সঠিক নয় অথবা এখনো সক্রিয় হয়নি।");
-  referredBy=refSnap.data().uid;
-  if(referredBy===auth.currentUser?.uid)throw Error("নিজের Referral Code ব্যবহার করা যাবে না।");
+  try{
+    const refSnap=await getDoc(doc(db,"referralCodes",enteredReferral));
+    if(!refSnap.exists())throw Error("Referral Code সঠিক নয়।");
+    referredBy=refSnap.data().uid;
+    if(!referredBy||referredBy===c.user.uid)throw Error("নিজের Referral Code ব্যবহার করা যাবে না।");
+  }catch(refError){
+    // Do not leave a half-created account behind if the supplied code is invalid.
+    const {deleteUser}=await import("https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js");
+    await deleteUser(c.user);
+    throw refError;
+  }
 }
-const c=await createUserWithEmailAndPassword(auth,email,password);
-const ownReferralCode=("MR9"+c.user.uid.replace(/[^a-zA-Z0-9]/g,"").slice(-7)).toUpperCase();
+// Random unique code avoids collisions from using only the last UID characters.
+const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let ownReferralCode="";
+for(let attempt=0;attempt<5;attempt++){
+  const bytes=new Uint8Array(10);crypto.getRandomValues(bytes);
+  ownReferralCode="MR9"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
+  const existing=await getDoc(doc(db,"referralCodes",ownReferralCode));
+  if(!existing.exists())break;
+  ownReferralCode="";
+}
+if(!ownReferralCode)throw Error("Unique Referral Code তৈরি করা যায়নি। আবার চেষ্টা করুন।");
 await setDoc(doc(db,"users",c.user.uid),{name,email,role:"user",balance:0,activePlan:"None",referralCode:ownReferralCode,referredBy,createdAt:serverTimestamp()});
 await setDoc(doc(db,"referralCodes",ownReferralCode),{uid:c.user.uid});
 if(referredBy){
   await setDoc(doc(db,"referralLinks",c.user.uid),{referrerUid:referredBy,referredUid:c.user.uid,referredName:name,referralCode:enteredReferral,status:"pending",createdAt:serverTimestamp()});
 }
+registrationSetupInProgress=false;
+$("auth").classList.add("hidden");$("app").classList.remove("hidden");
+await getProfile(c.user);
 }else await signInWithEmailAndPassword(auth,email,password);
-}catch(e){message("authMessage","সমস্যা: "+(e.message||e.code));}
+}catch(e){registrationSetupInProgress=false;message("authMessage","সমস্যা: "+(e.message||e.code));}
 };
 
 async function getProfile(user){
@@ -557,6 +578,7 @@ $("adminOpen").classList.toggle("hidden",profile.role!=="admin");
 }
 
 onAuthStateChanged(auth,async user=>{
+if(registrationSetupInProgress)return;
 if(user){
 $("auth").classList.add("hidden");
 $("app").classList.remove("hidden");
@@ -598,7 +620,7 @@ async function loadReferralPage(){
   if(!auth.currentUser)return;
   await refreshProfile();
   const code=profile?.referralCode||("MR9"+auth.currentUser.uid.replace(/[^a-zA-Z0-9]/g,"").slice(-7)).toUpperCase();
-  const link="https://mr9pro659.github.io/register?"+encodeURIComponent(code);
+  const link="https://mr9pro659.github.io/?"+encodeURIComponent(code);
   $("myReferralCode").textContent=code;$("myReferralLink").textContent=link;
   const shareText=encodeURIComponent("MR9PRO-তে যোগ দিন। আমার রেফারেল লিংক ব্যবহার করে অ্যাকাউন্ট খুলুন: "+link);
   $("shareFacebook").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link);
@@ -609,7 +631,7 @@ async function loadReferralPage(){
   try{
     const snap=await getDocs(query(collection(db,"referralLinks"),where("referrerUid","==",auth.currentUser.uid)));
     let valid=0,pending=0;host.replaceChildren();
-    snap.forEach(ds=>{const u=ds.data();const active=u.status==="active";if(active)valid++;else pending++;const row=document.createElement("div");row.className="ref-member";const left=document.createElement("div"),right=document.createElement("b");left.textContent=u.referredName||"MR9PRO Member";right.textContent=active?"VIP Active":"Pending";right.style.color=active?"#119b72":"#d99a16";row.append(left,right);host.appendChild(row);});
+    snap.forEach(ds=>{const u=ds.data();const active=u.status==="active";if(active)valid++;else pending++;const row=document.createElement("div");row.className="ref-member";const left=document.createElement("div"),right=document.createElement("b");left.textContent=u.referredName||"MR9PRO Member";right.textContent=active?"VIP Purchase Active":"Pending · No VIP Purchase";right.style.color=active?"#119b72":"#d99a16";row.append(left,right);host.appendChild(row);});
     $("validRefers").textContent=String(valid);$("pendingRefers").textContent=String(pending);$("networkCount").textContent=String(snap.size);
     if(!snap.size)host.innerHTML='<div class="ref-empty"><span class="emptyico">♙＋</span>No referrals found yet.</div>';
   }catch(e){host.innerHTML='<div class="ref-empty">নেটওয়ার্ক লোড করা যায়নি: '+esc(e.message)+'</div>';}
