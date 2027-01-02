@@ -202,19 +202,72 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 #support .support-section-title{font-size:14px;margin-bottom:9px}
 #support .telegram-card{width:160px;max-width:160px;min-height:140px;height:auto;padding:12px 9px;margin:0 0 16px;border-radius:18px;gap:6px}
 #support .telegram-icon{width:44px;height:44px;font-size:22px}
-#support .telegram-title{font-size:14px;line-height:1.2;margin-top:2px}
-#support .telegram-hint{font-size:10px;line-height:1.2}
-#support .support-hours{padding:6px 9px;font-size:9px;gap:5px;letter-spacing:.15px}
-#support .support-ticket{padding:15px 13px 14px;margin-bottom:16px;border-radius:19px}
-#support .support-ticket h3{font-size:16px;margin-bottom:12px}
-#support .support-ticket label{font-size:12px;margin-bottom:7px}
-#support .support-ticket textarea{min-height:88px;padding:12px;font-size:13px;border-radius:14px}
-#support .support-ticket button{height:40px;min-height:40px;font-size:13px;border-radius:11px}
-@media(max-width:390px){
-  #support .support-hero{padding:12px;gap:9px}
-  #support .telegram-card{width:160px;max-width:160px;min-height:140px}
-}
+#support .telegram-title{font-size:14px
+/* MR9PRO Deposit page - refreshed mobile design */
+#deposit{padding-top:4px}
+.deposit-top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px}
+.deposit-top h2{margin:0;font-size:23px}
+.deposit-secure{font-size:11px;font-weight:900;color:#0b9870;background:#e8f8f1;padding:7px 10px;border-radius:20px}
+.deposit-intro{background:linear-gradient(120deg,#df3438,#b91f29);color:#fff;border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:0 10px 22px #df34382b}
+.deposit-intro strong{font-size:18px;display:block;margin-bottom:6px}
+.deposit-intro p{font-size:12px;line-height:1.6;color:#fff;margin:0}
+.deposit-pay-card{background:#fff;border:1px solid #f0e4e5;border-radius:22px;padding:17px;margin:0 0 15px;box-shadow:0 6px 18px #17203308}
+.deposit-pay-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.deposit-nagad-logo{width:104px;height:54px;flex:0 0 104px;border-radius:12px;background:#fff;display:block;object-fit:contain;padding:3px;border:1px solid #f2e2e3}
+.deposit-pay-head strong{display:block;font-size:17px}.deposit-pay-head small{color:#758194;font-size:12px}
+.deposit-number{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff7f7;border:1px dashed #e8a4a8;border-radius:15px;padding:12px}
+.deposit-number b{font-size:19px;letter-spacing:.5px;color:#bd2028}
+#copyNumber{padding:10px 12px;border-radius:11px;font-size:12px;white-space:nowrap}
+.deposit-form{background:#fff;border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:0 6px 18px #17203308}
+.deposit-form h3{font-size:18px;margin:0 0 5px}.deposit-form .muted{font-size:12px;margin:0 0 12px}
+.deposit-form label{font-size:13px;color:#344054;margin:13px 0 7px}
+.deposit-form input{height:50px;border-radius:13px;background:#fafbfc;border-color:#e5e9ef}
+.deposit-form input:focus{outline:2px solid #df343833;border-color:#df3438}
+#sendDeposit{height:52px;border-radius:14px;font-size:15px;box-shadow:0 8px 18px #df343833}
+.deposit-tip{display:flex;gap:9px;background:#fff8e9;border:1px solid #f5e5bd;border-radius:14px;padding:12px;margin-top:13px;color:#765719;font-size:11px;line-height:1.55}
+.deposit-history{background:#fff;border-radius:22px;padding:17px;box-shadow:0 6px 18px #17203308}
+.deposit-history h3{font-size:17px;margin:0 0 12px}
+.deposit-history .item{border:1px solid #edf0f4;border-radius:16px;background:#fff;font-size:13px;overflow-wrap:anywhere;padding:14px;margin:10px 0;box-shadow:0 4px 12px #17203308}
+.deposit-history .deposit-history-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.deposit-history .deposit-history-amount{font-size:21px;font-weight:950;color:#172033;line-height:1.25}
+.deposit-history .deposit-history-txn{font-size:12px;color:#687386;margin-top:7px;word-break:break-all}
+.deposit-status{display:inline-flex;align-items:center;justify-content:center;min-width:94px;padding:8px 12px;border:0;border-radius:999px;font-size:11px;font-weight:950;letter-spacing:.35px;color:#fff;white-space:nowrap;box-shadow:0 3px 8px #17203320}
+.deposit-status.approved{background:#159447;color:#fff}
+.deposit-status.pending{background:#d88a00;color:#fff}
+.deposit-status.rejected{background:#d92d3a;color:#fff}
+.deposit-status.other{background:#475467;color:#fff}
+#depositMsg{font-size:13px;line-height:1.5}
 
+
+/* MR9PRO Withdraw page - matching red and white wallet design */
+#withdraw{padding-top:4px}
+.withdraw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
+.withdraw-top h2{margin:0;font-size:23px}
+.withdraw-secure{font-size:10px;font-weight:900;color:#0b9870;background:#e8f8f1;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.withdraw-intro{background:linear-gradient(120deg,#df3438,#b91f29);color:#fff;border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:0 10px 22px #df34382b}
+.withdraw-intro strong{font-size:18px;display:block;margin-bottom:6px}
+.withdraw-intro p{font-size:12px;line-height:1.6;color:#fff;margin:0}
+.withdraw-method-card{background:#fff;border:1px solid #f0e4e5;border-radius:20px;padding:16px;margin:0 0 15px;box-shadow:0 6px 18px #17203308}
+.withdraw-method-head{display:flex;align-items:center;gap:12px}
+.withdraw-nagad-mark{width:58px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(135deg,#f04438,#b91f29);color:#fff;font-size:19px;font-weight:950;box-shadow:0 5px 12px #df343833}
+.withdraw-method-head strong{display:block;font-size:16px;color:#172033}
+.withdraw-method-head small{display:block;font-size:11px;color:#758194;margin-top:3px}
+.withdraw-method-check{margin-left:auto;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#e8f8f1;color:#159447;font-weight:950}
+.withdraw-method-note{font-size:11px;color:#687386;background:#fff7f7;border-radius:11px;padding:10px 12px;margin-top:13px;line-height:1.5}
+.withdraw-form{background:#fff;border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:0 6px 18px #17203308}
+.withdraw-form h3{font-size:18px;margin:0 0 5px}
+.withdraw-form .muted{font-size:12px;margin:0 0 12px}
+.withdraw-form label{display:block;font-size:13px;color:#344054;margin:13px 0 7px}
+.withdraw-form input{width:100%;height:50px;border-radius:13px;background:#fafbfc;border:1px solid #e5e9ef;padding:0 13px;box-sizing:border-box}
+.withdraw-form input:focus{outline:2px solid #df343833;border-color:#df3438}
+#sendWithdraw{height:52px;border-radius:14px;font-size:15px;box-shadow:0 8px 18px #df343833;margin-top:17px}
+.withdraw-tip{display:flex;gap:9px;background:#fff8e9;border:1px solid #f5e5bd;border-radius:14px;padding:12px;margin-top:13px;color:#765719;font-size:11px;line-height:1.55}
+
+
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap input{width:100%;padding-right:52px!important}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:40px;height:38px;border:0;border-radius:10px;background:transparent;color:#344054;font-size:19px;display:grid;place-items:center;cursor:pointer}
+.password-toggle:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -245,7 +298,10 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
   </div>
   <div class="auth-field">
     <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড">
+    <div class="password-wrap">
+      <input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড">
+      <button type="button" class="password-toggle" id="togglePassword" aria-label="পাসওয়ার্ড দেখুন" aria-pressed="false">👁</button>
+    </div>
   </div>
   <div id="referralWrap" class="auth-field hidden">
     <label for="referralCode">Referral Code <span style="font-weight:400;color:#929baa">(ঐচ্ছিক)</span></label>
@@ -300,48 +356,13 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 </section>
 
 <section id="deposit" class="page">
-<h2>Deposit Request</h2>
-<div class="card">
-<p class="muted">শুধু Nagad Send Money করুন। Admin যাচাই করে অনুমোদন করলে Wallet-এ জমা দেখাবে।</p>
-<div class="item">
-<div class="row"><b>Nagad</b><b>01980371630</b></div>
-<button class="secondary" id="copyNumber">নম্বর কপি করুন</button>
+<div class="deposit-top"><h2>Deposit</h2><span class="deposit-secure">✓ SECURE PAYMENT</span></div>
+<div class="deposit-intro">
+  <strong>আপনার Wallet রিচার্জ করুন</strong>
+  <p>শুধু Nagad Send Money করুন। আপনার অনুরোধ Admin যাচাই করে অনুমোদন করলে Wallet-এ টাকা যোগ হবে।</p>
 </div>
-<label>টাকার পরিমাণ (৳)</label>
-<input id="depositAmount" type="number" min="10" max="50000" placeholder="যেমন ৫০০">
-<label>Transaction ID</label>
-<input id="depositTxn" maxlength="80" placeholder="Nagad Transaction ID">
-<button class="primary full" id="sendDeposit">Deposit Request জমা দিন</button>
-<div id="depositMsg" class="msg"></div>
-</div>
-<div class="card"><h3>আমার Deposit</h3><div id="myDeposits" class="muted">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="work" class="page">
-<h2>VIP Daily Tasks</h2>
-<p class="muted">প্রতিটি চালু VIP-এর দৈনিক Task বাংলাদেশ সময় রাত ১২টা থেকে পাওয়া যাবে। Take Task চাপলে পুরস্কার সঙ্গে সঙ্গে Wallet Balance-এ যোগ হবে। প্রতিটি Task দিনে একবারই নেওয়া যাবে; না নিলে পরের দিনে জমা থাকবে না।</p>
-<div id="vipTaskList"></div>
-<div class="card"><h3>Other Available Work & Claim</h3>
-<p class="muted">কাজ সম্পন্ন করে প্রমাণ জমা দিন। Admin যাচাই করে অনুমোদন করলে নির্ধারিত পুরস্কার Wallet-এ যোগ হবে। প্রতিদিন ৳১০০ বা অন্য কোনো নির্দিষ্ট আয়ের নিশ্চয়তা নেই।</p>
-<div id="taskList"></div></div>
-</section>
-
-<section id="history" class="page">
-<h2>History</h2>
-<div class="card"><div id="historyList" class="muted">লোড হচ্ছে...</div></div>
-</section>
-
-<section id="withdraw" class="page">
-<h2>Withdraw Request</h2>
-<div class="card">
-<p class="muted">শুধু Wallet-এ থাকা অনুমোদিত ব্যালেন্স থেকে অনুরোধ করুন। Admin যাচাই করবেন।</p>
-<label>পরিমাণ (৳)</label>
-<input id="withdrawAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
-<label>পেমেন্ট নম্বর</label>
-<input id="withdrawNumber" placeholder="আপনার Nagad নম্বর">
-<button class="primary full" id="sendWithdraw">Withdraw Request</button>
-<div id="withdrawMsg" class="msg"></div>
-</div>
+<div class="deposit-pay-card">
+  <div class="deposit-pay-head"><img class="deposit-nagad-logo" src="data:image/jpeg;base64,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</div>
 </section>
 
 <section id="profile" class="page">
@@ -455,6 +476,19 @@ footer{text-align:center;color:#9aa5b4;font-size:12px;padding:20px}
 <label>যত Points যোগ করবেন</label><input id="pointsAmount" type="number" min="1" step="1" placeholder="যেমন 500">
 <button class="primary full" id="addTestPoints">Test Points যোগ করুন</button>
 <div id="pointsAdminMsg" class="msg"></div></div>
+<div class="card" id="adminPasswordResetCard">
+<h3>সদস্যের Password Reset</h3>
+<label for="resetUserUid">সদস্যের Firebase UID</label>
+<input id="resetUserUid" autocomplete="off" placeholder="সদস্যের Firebase UID">
+<label for="resetNewPassword">নতুন Password</label>
+<div class="password-wrap">
+<input id="resetNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর">
+<button type="button" class="password-toggle" id="toggleResetPassword" aria-label="পাসওয়ার্ড দেখুন" aria-pressed="false">👁</button>
+</div>
+<button class="primary full" id="resetMemberPassword">Password পরিবর্তন করুন</button>
+<div id="resetPasswordMsg" class="msg" aria-live="polite"></div>
+<p class="muted">শুধু Admin এই সুবিধা ব্যবহার করতে পারবেন। সদস্যের UID সঠিকভাবে দিন।</p>
+</div>
 <div class="card"><h3>Pending Deposits</h3><div id="adminDeposits">লোড হচ্ছে...</div></div>
 <div class="card"><h3>Pending Work Claims</h3><div id="adminClaims">লোড হচ্ছে...</div></div>
 <div class="card"><h3>Withdraw Requests</h3><div id="adminWithdrawals">লোড হচ্ছে...</div></div>
@@ -845,8 +879,24 @@ const s=await getDocs(q);host.replaceChildren();
 if(s.empty){host.textContent="কোনো Deposit নেই।";return;}
 s.forEach(x=>{
 const v=x.data(),d=document.createElement("div");
-d.className="item";d.textContent=`${money(v.amount)} · ${v.status} · ${v.txnId}`;
-host.appendChild(d);
+d.className="item";
+const row=document.createElement("div");row.className="deposit-history-row";
+const details=document.createElement("div");details.style.minWidth="0";
+const amount=document.createElement("div");amount.className="deposit-history-amount";amount.textContent=money(v.amount);
+const txn=document.createElement("div");txn.className="deposit-history-txn";txn.textContent="Transaction ID: "+(v.txnId||"—");
+details.append(amount,txn);
+const rawStatus=String(v.status||"pending").toLowerCase();
+const status=document.createElement("span");
+if(rawStatus==="approved"){
+ status.className="deposit-status approved";status.textContent="✓ APPROVED";
+}else if(rawStatus==="pending"){
+ status.className="deposit-status pending";status.textContent="● PENDING";
+}else if(rawStatus==="rejected"){
+ status.className="deposit-status rejected";status.textContent="✕ REJECTED";
+}else{
+ status.className="deposit-status other";status.textContent=rawStatus.toUpperCase();
+}
+row.append(details,status);d.appendChild(row);host.appendChild(d);
 });
 }catch(e){host.textContent="লোড করা যায়নি: "+e.message;}
 }
@@ -1014,6 +1064,33 @@ tx.update(u,{balance:Number(us.data().balance||0)+reward});
 });
 }
 
+async function resetMemberPassword(){
+  try{
+    await adminOnly();
+    const uid=$("resetUserUid").value.trim();
+    const newPassword=$("resetNewPassword").value;
+    if(!uid) throw Error("সদস্যের Firebase UID লিখুন।");
+    if(newPassword.length<6) throw Error("নতুন Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    if(!auth.currentUser) throw Error("Admin Login প্রয়োজন।");
+    const token=await auth.currentUser.getIdToken(true);
+    const response=await fetch(VIP_API+"/admin/password-reset",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify({uid,newPassword})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||data.success===false) throw Error(data.error||"Password Reset ব্যর্থ হয়েছে।");
+    message("resetPasswordMsg","সদস্যের Password সফলভাবে পরিবর্তন হয়েছে।");
+    $("resetNewPassword").value="";
+  }catch(e){message("resetPasswordMsg","সমস্যা: "+e.message);}
+}
+$("resetMemberPassword").onclick=resetMemberPassword;
+(function(){
+  const field=$("resetNewPassword"),button=$("toggleResetPassword");
+  if(!field||!button)return;
+  button.onclick=()=>{const show=field.type==="password";field.type=show?"text":"password";button.textContent=show?"🙈":"👁";button.setAttribute("aria-label",show?"পাসওয়ার্ড লুকান":"পাসওয়ার্ড দেখুন");button.setAttribute("aria-pressed",String(show));};
+})();
+
 async function loadAdmin(){
 try{await adminOnly();}catch(e){$("adminDeposits").textContent=e.message;return;}
 const specs=[["deposits","adminDeposits","amount","approveDeposit"],["claims","adminClaims","rewardApproved","approveClaim"],["withdrawals","adminWithdrawals","amount","reviewWithdraw"]];
@@ -1025,7 +1102,7 @@ host.replaceChildren();
 if(s.empty){host.textContent="কোনো Pending অনুরোধ নেই।";continue;}
 s.forEach(x=>{
 const v=x.data(),d=document.createElement("div");d.className="item";
-let detail=coll==="vipRequests"?`VIP: ${v.planName}`:coll==="deposits"?`Txn: ${v.txnId}`:coll==="claims"?`প্রমাণ: ${v.proof}`:`নম্বর: ${v.number}`;
+let detail=coll==="vipRequests"?`VIP: ${v.planName}`:coll==="deposits"?`Txn: ${v.txnId}`:coll==="claims"?`প্রমাণ: ${v.proof}`:`মাধ্যম: ${v.method==="bkash"?"বিকাশ (bKash)":"নগদ (Nagad)"} · নম্বর: ${v.number}`;
 let showAmount=coll==="claims"?(v.taskId?"কাজের পুরস্কার Admin যাচাই করবেন":""):money(v[field]);
 d.innerHTML=`<b>${esc(v.email||v.uid)}</b><p>${esc(showAmount)} · ${esc(detail)}</p><button class="primary">Approve</button><button class="danger">Reject</button>`;
 d.querySelector(".primary").onclick=async()=>{
@@ -1071,11 +1148,12 @@ tx.update(ref,{status:approve?"approved":"rejected",reviewedAt:serverTimestamp()
 
 $("sendWithdraw").onclick=async()=>{
 try{
-const amount=Number($("withdrawAmount").value),number=$("withdrawNumber").value.trim();
+const amount=Number($("withdrawAmount").value),number=$("withdrawNumber").value.trim(),method=$("withdrawMethod").value;
 if(!Number.isFinite(amount)||amount<=0||amount>Number(profile?.balance||0))throw Error("Wallet ব্যালেন্সের মধ্যে সঠিক পরিমাণ দিন।");
 if(number.length<8)throw Error("পেমেন্ট নম্বর লিখুন।");
-await addDoc(collection(db,"withdrawals"),{uid:auth.currentUser.uid,email:auth.currentUser.email,amount,number,status:"pending",createdAt:serverTimestamp()});
-message("withdrawMsg","Withdraw request জমা হয়েছে।");
+if(!["nagad","bkash"].includes(method))throw Error("নগদ অথবা বিকাশ নির্বাচন করুন।");
+await addDoc(collection(db,"withdrawals"),{uid:auth.currentUser.uid,email:auth.currentUser.email,amount,number,method,status:"pending",createdAt:serverTimestamp()});
+message("withdrawMsg","Withdraw request জমা হয়েছে। Admin প্যানেলে নির্বাচিত মাধ্যম ও নম্বর দেখা যাবে।");
 $("withdrawAmount").value="";$("withdrawNumber").value="";
 }catch(e){message("withdrawMsg","সমস্যা: "+e.message);}
 };
@@ -1137,6 +1215,21 @@ $("profileAccountInfo").onclick=()=>{
   alert("নাম: "+($("profileName").textContent||"-")+"\\nEmail: "+($("profileEmail").textContent||"-")+"\\nMember ID: "+($("profileId").textContent||"-")+"\\nMembership: "+($("profilePlan").textContent||"-"));
 };
 $("logout").onclick=$("logout2").onclick=()=>signOut(auth);
+</script>
+
+<script>
+(function(){
+  const passwordInput = document.getElementById('password');
+  const toggleButton = document.getElementById('togglePassword');
+  if (!passwordInput || !toggleButton) return;
+  toggleButton.addEventListener('click', function(){
+    const willShow = passwordInput.type === 'password';
+    passwordInput.type = willShow ? 'text' : 'password';
+    toggleButton.textContent = willShow ? '🙈' : '👁';
+    toggleButton.setAttribute('aria-label', willShow ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন');
+    toggleButton.setAttribute('aria-pressed', String(willShow));
+  });
+})();
 </script>
 </body>
 </html>
